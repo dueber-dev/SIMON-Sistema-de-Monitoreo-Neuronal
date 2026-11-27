@@ -37,7 +37,7 @@ tiempo es un indicador de degradación.
   \centering
   \caption{Parámetros característicos de un panel fotovoltaico.}
   \label{tab:parametros}
-  \begin{tabular}{llc}
+  \begin{adjustbox}{max width=\textwidth}\begin{tabular}{llc}
     \toprule
     \textbf{Parámetro} & \textbf{Descripción} & \textbf{Unidad} \\
     \midrule
@@ -47,15 +47,15 @@ tiempo es un indicador de degradación.
     $FF$     & Factor de forma $= \dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ & --- \\
     $\eta$   & Eficiencia $= \dfrac{P}{G\,A}$ & \si{\percent} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\end{adjustbox}
 \end{table}
 
 \subsection{Efecto de la irradiancia y la temperatura}
 $I_{sc}$ es casi proporcional a la irradiancia $G$, porque la fotocorriente lo es; $V_{oc}$ crece solo
 con el logaritmo de $G$ (\cref{eq:voc}). Con la temperatura ocurre lo contrario: $V_{oc}$ cae alrededor
-de $-0.3\,\%/\si{\degreeCelsius}$ porque $I_0$ crece, mientras $I_{sc}$ sube apenas
-$+0.05\,\%/\si{\degreeCelsius}$ porque la banda prohibida se reduce. El resultado neto es que la
-potencia máxima baja entre 0.35\,\% y 0.5\,\% por cada grado sobre \SI{25}{\degreeCelsius}
+de $-0.3\%/\si{\degreeCelsius}$ porque $I_0$ crece, mientras $I_{sc}$ sube apenas
+$+0.05\%/\si{\degreeCelsius}$ porque la banda prohibida se reduce. El resultado neto es que la
+potencia máxima baja entre 0.35\% y 0.5\% por cada grado sobre \SI{25}{\degreeCelsius}
 \cite{pveducation-temp}. Los valores de placa se dan en condiciones estándar (STC:
 \SI{1000}{\watt\per\square\meter}, \SI{25}{\degreeCelsius}, AM1.5).
 
@@ -68,7 +68,7 @@ del panel:
 \end{equation}
 Para separar la suciedad o la degradación de los cambios del clima, la potencia medida se lleva a STC
 o, de forma equivalente, se compara con la que el panel limpio debería entregar en las condiciones del
-momento, con $\gamma \approx -0.40\,\%/\si{\degreeCelsius}$:
+momento, con $\gamma \approx -0.40\%/\si{\degreeCelsius}$:
 \begin{equation}
   P_{STC} = \frac{P_{med}\,(1000/G)}{1 + \gamma\,(T - 25)}, \qquad
   P_{esp} = k\,G\,\left[1 + \gamma\,(T - 25)\right]
@@ -94,18 +94,18 @@ curva I--V y con la firma que deja en las variables que mide SIMON.
   \caption{Mecanismos de pérdida, efecto en la curva I--V y firma en las variables de SIMON.}
   \label{tab:degradacion}
   \small
-  \begin{tabular}{p{2.3cm}p{3.6cm}p{3.6cm}p{4.4cm}}
+  \begin{adjustbox}{max width=\textwidth}\begin{tabular}{p{2.7cm}p{3.5cm}p{3.5cm}p{4.2cm}}
     \toprule
     \textbf{Mecanismo} & \textbf{Causa física} & \textbf{Efecto en la curva I--V} & \textbf{Firma en SIMON} \\
     \midrule
-    Temperatura & $I_0$ crece y $E_g$ baja & $V_{oc}$ cae $\approx -0.3\,\%/\si{\degreeCelsius}$; $P_{max}$ $\approx -0.4\,\%/\si{\degreeCelsius}$ & LM35 alto; el modelo descuenta su efecto \\
+    Temperatura & $I_0$ crece y $E_g$ baja & $V_{oc}$ cae $\approx -0.3\%/\si{\degreeCelsius}$; $P_{max}$ $\approx -0.4\%/\si{\degreeCelsius}$ & LM35 alto; el modelo descuenta su efecto \\
     Suciedad & Polvo que atenúa la luz que llega a la celda & $I_{sc}$ y $P_{max}$ bajan en proporción a la transmitancia & $PR$ baja sostenida con luz normal en la LDR \\
     Sombra parcial & Celdas en serie tapadas; diodo de paso & Curva escalonada; $FF$ y $P_{max}$ caen bruscamente & Caídas rápidas de $I$; $PR$ muy variable \\
-    LID & Complejos boro--oxígeno en Si tipo P & Pérdida temprana de 1 a 3\,\% & $PR$ más bajo tras limpiar (no observable en semanas) \\
+    LID & Complejos boro--oxígeno en Si tipo P & Pérdida temprana de 1 a 3\% & $PR$ más bajo tras limpiar (no observable en semanas) \\
     PID & Fuga por alto voltaje e iones Na$^+$ del vidrio & $R_{sh}$, $FF$ y $V_{oc}$ caen & No aplica a un panel aislado de \SI{6}{\volt} \\
-    Envejecimiento & Encapsulado amarillento, corrosión & 0.5--0.8\,\% por año & Tendencia lenta del $PR$ diario \\
+    Envejecimiento & Encapsulado amarillento, corrosión & 0.5--0.8\% por año & Tendencia lenta del $PR$ diario \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\end{adjustbox}
 \end{table}
 
 \subsection{Medición de la irradiancia}

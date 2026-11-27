@@ -15,6 +15,7 @@
 % =====================================================================
 
 \documentclass[12pt,letterpaper]{article}
+\PassOptionsToPackage{table}{xcolor}   % circuitikz carga xcolor antes; evita el "Option clash"
 
 % ---------------- 1. Idioma y codificación ---------------------------
 \usepackage[utf8]{inputenc}            % acentos y ñ escritos directamente
@@ -33,6 +34,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{siunitx}                   % \SI{3.3}{\volt}, \SI{4.7}{\kilo\ohm}
 \sisetup{output-decimal-marker={.}, per-mode=symbol}
+\DeclareSIPrefix{\micro}{\ensuremath{\mu}}{-6}   % la µ sale bien con pdfLaTeX y XeTeX
 \usepackage[american,siunitx]{circuitikz}  % dibujar circuitos
 \usetikzlibrary{arrows.meta,positioning}
 
@@ -42,7 +44,8 @@
 \usepackage{float}                     % permite [H] = "aquí exactamente"
 \usepackage{caption,subcaption}
 \captionsetup{font=small,labelfont=bf}
-\usepackage{booktabs}                  % tablas profesionales (\toprule, \midrule...)
+\usepackage{booktabs}
+\usepackage{adjustbox}                 % reduce tablas solo si no caben                  % tablas profesionales (\toprule, \midrule...)
 \usepackage{listings}                  % código fuente en anexos
 
 % ---------------- 5. Colores institucionales -------------------------
@@ -56,7 +59,7 @@
 \definecolor{inst-morado}{HTML}{9645FF}
 
 \lstset{basicstyle=\ttfamily\small, frame=leftline, rulecolor=\color{inst-azul},
-        framerule=2pt, numbers=left, numberstyle=\tiny, breaklines=true,
+        framerule=2pt, numbers=left, numberstyle=\tiny, breaklines=true, showstringspaces=false,
         literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
 
 % Títulos de sección con una barra de color (texto negro)
@@ -100,7 +103,7 @@
 % ---------------------------------------------------------------------
 \newif\ifmostrarnotas \mostrarnotastrue
 \newcommand{\faltante}[1]{\ifmostrarnotas\par\noindent\colorbox{red!15}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{FALTANTE:} #1}}\par\fi}
-\newcommand{\asumido}[1]{\ifmostrarnotas\colorbox{yellow!40}{\small\textbf{ASUMIDO:} #1}\fi}
+\newcommand{\asumido}[1]{\ifmostrarnotas\par\noindent\colorbox{yellow!40}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{ASUMIDO:} #1}}\par\fi}
 \newcommand{\FT}{\ifmostrarnotas\colorbox{red!15}{\scriptsize FALTA}\else ---\fi}
 
 % =====================================================================

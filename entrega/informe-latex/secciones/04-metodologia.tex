@@ -41,7 +41,7 @@ La \cref{tab:materiales} lista los componentes y su costo, tomado del presupuest
   \caption{Lista de materiales y costo.}
   \label{tab:materiales}
   \small
-  \begin{tabular}{llcr}
+  \begin{adjustbox}{max width=\textwidth}\begin{tabular}{llcr}
     \toprule
     \textbf{Componente} & \textbf{Función} & \textbf{Cant.} & \textbf{Costo (USD)} \\
     \midrule
@@ -60,7 +60,7 @@ La \cref{tab:materiales} lista los componentes y su costo, tomado del presupuest
     \midrule
     \textbf{Total} & & & \textbf{68.30} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\end{adjustbox}
 \end{table}
 
 \subsection{Circuito de adquisición}\label{sec:circuito}
@@ -75,22 +75,22 @@ puede leer mientras el Wi-Fi está activo \cite{espressif-adc}.
   \begin{circuitikz}[scale=0.88, transform shape, font=\small]
     % --- potencia: panel, derivación del INA219 y carga
     \draw (0,0) to[pvsource, l=Panel, invert] (0,4) -- (1.4,4)
-          to[R, l=$R_{sh}$, a=\SI{0.1}{\ohm}, *-*] (3.6,4) -- (4.4,4)
-          to[R, l_=R1, a^=\SI{10}{\ohm}] (4.4,2.8)
-          to[R, l_=R2, a^=\SI{10}{\ohm}] (4.4,1.6)
-          to[R, l_=R3, a^=\SI{10}{\ohm}] (4.4,0.4) -- (4.4,0);
-    \draw (0,0) -- (4.4,0);
-    \draw (2.2,0) node[ground]{};
+          to[R, l=$R_{sh}$, a=\SI{0.1}{\ohm}, *-*] (3.6,4) -- (4.9,4)
+          to[R, l_=R1, a^=\SI{10}{\ohm}] (4.9,2.8)
+          to[R, l_=R2, a^=\SI{10}{\ohm}] (4.9,1.6)
+          to[R, l_=R3, a^=\SI{10}{\ohm}] (4.9,0.4) -- (4.9,0);
+    \draw (0,0) -- (4.9,0);
+    \draw (2.4,0) node[ground]{};
     \node[above] at (1.4,4.15) {\scriptsize VIN+};
     \node[above] at (3.6,4.15) {\scriptsize VIN$-$};
     % --- módulo INA219
-    \draw[dashed, inst-azul] (1.0,3.5) rectangle (4.0,6.3);
+    \draw[dashed, inst-azul] (1.0,3.2) rectangle (4.0,6.3);
     \draw (1.3,4.9) rectangle (3.7,6.1);
     \node at (2.5,5.5) {INA219 (U2)};
-    \node[inst-azul, below] at (2.5,3.5) {\scriptsize módulo INA219};
+    \node[inst-azul, above right, font=\scriptsize] at (1.0,6.3) {módulo INA219};
     % --- ESP32
-    \draw[thick] (9,0.4) rectangle (11.6,6.6);
-    \node[align=center] at (10.3,3.5) {ESP32\\ DevKit\\ (U1)};
+    \draw[thick] (9,0.4) rectangle (12.6,6.6);
+    \node[align=center] at (11.6,3.2) {ESP32\\ DevKit\\ (U1)};
     \foreach \y/\t in {6.2/3V3, 5.8/GPIO21 SDA, 5.4/GPIO22 SCL, 4.0/GPIO33, 2.4/GPIO32, 1.4/VIN (\SI{5}{\volt}), 0.8/GND}
       \node[right, font=\scriptsize] at (9,\y) {\t};
     % --- I2C
@@ -98,24 +98,22 @@ puede leer mientras el Wi-Fi está activo \cite{espressif-adc}.
     \draw (3.7,5.4) -- (9,5.4);
     \node[above, font=\scriptsize] at (6.2,5.8) {SDA};
     \node[above, font=\scriptsize] at (6.2,5.4) {SCL};
-    \draw (9,6.2) -- (8.6,6.2) node[left, font=\scriptsize]{3V3 a U2, U3 y LDR};
     % --- LM35
-    \draw (7.0,3.6) rectangle (8.0,4.4);
-    \node at (7.5,4.0) {\scriptsize LM35};
-    \node[left, font=\scriptsize] at (7.0,4.0) {U3};
-    \draw (8.0,4.0) -- (9,4.0);
-    \draw (7.5,4.4) -- (7.5,4.75) node[vcc]{\scriptsize 3V3};
-    \draw (7.5,3.6) -- (7.5,3.2) node[ground]{};
+    \draw (7.3,3.6) rectangle (8.6,4.4);
+    \node at (7.95,4.0) {\scriptsize LM35 (U3)};
+    \draw (8.6,4.0) -- (9,4.0);
+    \draw (7.95,4.4) -- (7.95,4.75) node[vcc]{\scriptsize 3V3};
+    \draw (7.95,3.6) -- (7.95,3.2) node[ground]{};
     % --- LDR + R4
-    \draw (6.0,3.4) node[vcc]{\scriptsize 3V3} to[phR, l_=LDR] (6.0,2.4)
-          to[R, l_=R4, a^=\SI{10}{\kilo\ohm}, *-] (6.0,1.0) node[ground]{};
-    \draw (6.0,2.4) -- (9,2.4);
+    \draw (6.3,3.4) node[vcc]{\scriptsize 3V3} to[phR, l^=LDR] (6.3,2.4)
+          to[R, l^=R4 \SI{10}{\kilo\ohm}, *-] (6.3,1.0) node[ground]{};
+    \draw (6.3,2.4) -- (9,2.4);
     % --- C1 en VIN
-    \draw (9,1.4) -- (8.2,1.4) to[eC, l_=C1, a^=\SI{100}{\micro\farad}] (8.2,0.3) node[ground]{};
-    \draw (9,0.8) -- (8.7,0.8) -- (8.7,0.3) node[ground]{};
+    \draw (9,1.4) -- (8.35,1.4) to[eC, l_=C1] (8.35,0.3) node[ground]{};
+    \draw (9,0.8) -- (8.85,0.8) -- (8.85,0.0) node[ground]{};
   \end{circuitikz}
-  \caption{Esquemático del circuito de adquisición (simbología americana). La alimentación de
-           \SI{3.3}{\volt} sale del regulador del ESP32.}
+  \caption{Esquemático del circuito de adquisición (simbología americana). C1 $=100~\mu$F. Los nodos 3V3 salen
+           del pin 3V3 del ESP32, que también alimenta el VCC del INA219.}
   \label{fig:esquematico}
 \end{figure}
 
@@ -132,7 +130,7 @@ de \SI{4}{\milli\volt} y la corriente de
   \Delta I = \frac{\SI{10}{\micro\volt}}{\SI{0.1}{\ohm}} = \SI{0.1}{\milli\ampere}
   \label{eq:ina}
 \end{equation}
-con un error máximo de ganancia de $\pm 0.5\,\%$ \cite{ti-ina219}. La potencia se calcula en el firmware
+con un error máximo de ganancia de $\pm 0.5\%$ \cite{ti-ina219}. La potencia se calcula en el firmware
 como $V \times I$ porque el registro de potencia del sensor tiene pasos de \SI{0.8}{\milli\watt}. La caída
 en el resistor de derivación con \SI{150}{\milli\ampere} es \SI{15}{\milli\volt}, despreciable frente a los
 $\approx\SI{3}{\volt}$ del punto de operación. Se prefirió sobre un divisor resistivo con el ADC del ESP32
@@ -225,7 +223,7 @@ placa planchada pierde borde en el ataque químico; el aislamiento del relleno d
   \caption{Cumplimiento de los lineamientos L-01 a L-08 (1~mil = \SI{0.0254}{\milli\meter}).}
   \label{tab:lineamientos}
   \small
-  \begin{tabular}{lp{3.2cm}p{6.6cm}l}
+  \begin{adjustbox}{max width=\textwidth}\begin{tabular}{lp{3.2cm}p{6.6cm}l}
     \toprule
     \textbf{Código} & \textbf{Lineamiento} & \textbf{SIMON} & \textbf{Estado} \\
     \midrule
@@ -238,7 +236,7 @@ placa planchada pierde borde en el ataque químico; el aislamiento del relleno d
     L-07 & Diseño en mil & El archivo se generó en mm (rejilla de \SI{1.27}{\milli\meter} = 50~mil) & No cumple \\
     L-08 & ERC y DRC sin errores & Verificación propia: separación mínima 29~mil; falta el DRC de Fusion & Parcial \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\end{adjustbox}
 \end{table}
 
 \subsection{Estructura mecánica}
