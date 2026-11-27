@@ -5,23 +5,23 @@
 
 \begin{enumerate}
   \item \textbf{Caracterización.} Con la carga de \SI{29.88}{\ohm} el panel opera como fuente de corriente, lejos del MPP:
-        los 24\,398 puntos medidos caen sobre la recta de carga y por debajo de \SI{4.1}{\volt}, frente a
-        $V_{mp} \approx \SI{5.2}{\volt}$. Por eso la eficiencia en operación fue de 1.45 a 2.52\% frente a 9.09\%
+        los 72\,059 puntos medidos caen sobre la recta de carga y por debajo de \SI{4.1}{\volt}, frente a
+        $V_{mp} \approx \SI{5.2}{\volt}$. Por eso la eficiencia en operación fue de 0.50 a 2.52\% (mediana 1.46\%) frente a 9.09\%
         nominal. La orientación sur y una inclinación de \SI{30}{\degree} dieron la mayor potencia en la Práctica 3, con
         pérdidas de hasta 52\% en horizontal. Queda pendiente el barrido I--V medido y el coeficiente térmico experimental.
   \item \textbf{Circuito.} El INA219 permitió medir voltaje y corriente con pasos de \SI{4}{\milli\volt} y
         \SI{0.08}{\milli\ampere} sin depender del ADC del ESP32, y el promedio recortado eliminó los picos espurios del
         LM35 y la LDR. La PCB cumple los anchos de pista del curso; falta el esquemático membretado y los reportes ERC y DRC.
-  \item \textbf{Registro y validación.} El sistema registró 7.63 horas de lecturas reales con ruido de corto plazo de
+  \item \textbf{Registro y validación.} El sistema registró 21.6 horas de lecturas reales, con una jornada de \SI{9.9}{\hour} sin cortes, y ruido de corto plazo de
         \SI{0.17}{\milli\ampere} y \SI{0.10}{\degreeCelsius}, un offset de \SI{0.60}{\milli\ampere} y una incertidumbre
         de la potencia de $\pm 1.3\%$ a \SI{100}{\milli\ampere}. La LDR se satura desde
         $\approx\SI{650}{\watt\per\square\meter}$ y es el eslabón débil de la medición.
-  \item \textbf{Modelo.} Con datos reales no usados en el ajuste, la fórmula física ($R^2 = 0.73$) superó al gradient
-        boosting ($R^2 = 0.64$), a la red neuronal (0.72) y al híbrido (0.72). La luz de la LDR explica casi toda la
+  \item \textbf{Modelo.} Con datos reales no usados en el ajuste, la fórmula física ($R^2 = 0.74$) superó al gradient
+        boosting (0.10 entrenado con sintéticos y 0.68 solo con reales), a la red neuronal (0.40) y al híbrido (0.36). La luz de la LDR explica casi toda la
         predicción; sin una referencia de luz confiable, el aprendizaje automático no supera a la física.
   \item \textbf{Alerta.} La alerta con $PR < 0.85$ y causa probable por variabilidad detectó 21 de 21 ventanas sucias en
-        datos sintéticos con una falsa alarma, pero con el panel limpio real el 38.5\% de los minutos quedó bajo el umbral
-        por sombras y nubes. Debe evaluarse con $PR$ diario y solo con sol directo.
+        datos sintéticos con una falsa alarma, pero en campo el 70.6\% de los minutos quedó bajo el umbral,
+        sobre todo por sombra y por la tarde, que la LDR saturada no detecta. Debe evaluarse con $PR$ diario y solo con sol directo.
 \end{enumerate}
 
 \subsection*{Trabajo futuro}

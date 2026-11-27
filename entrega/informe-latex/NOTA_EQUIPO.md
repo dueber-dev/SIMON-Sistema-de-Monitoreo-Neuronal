@@ -16,14 +16,15 @@ New Project → Upload Project → subir `informe-latex.zip` → compilador pdfL
 2. Sesión real con el panel sucio y otra con sombra (A3, umbral y alerta, 0.75 %).
 3. Barrido I-V con resistores en dos condiciones y tablas A–D del reporte de la Guía 1 (A1, caracterización, 0.5 %).
 4. Esquemático de Fusion membretado + reportes ERC/DRC (A1, diseño, 0.5 %; lineamientos L-04 y L-08).
-5. Foto actual del prototipo armado afuera y una foto de la ESP32-CAM.
+5. Foto actual del prototipo armado afuera (la foto de la ESP32-CAM ya está).
 
 ## Sobre los datos
 
 Las sesiones 21, 24, 37, 40, 43, 46, 49 y 52 de la base de datos se cargaron con
 `nube/migraciones/0002_cargar_sesiones_noviembre.sql` y son copias de sesiones sintéticas
-(la 21 es la S001 del generador). El informe no las usa. Todo sale de las 12 sesiones medidas
-por el ESP32 (`tools/analisis_final.py`).
+(la 21 es la S001 del generador). El informe no las usa. Todo sale de las 13 sesiones medidas
+por el ESP32 (`tools/analisis_final.py`), incluida la jornada completa del 26 de noviembre (sesión 67).
+Para actualizar con sesiones nuevas: bajar sus JSON a `datos/reales/`, agregarlas a `REALES` en el script y correrlo.
 
 Las dos tablas "Tester vs Dashboard" del Drive tampoco se usan: la primera tiene la corriente
 del dashboard exactamente 0.978 veces la del multímetro en todas las filas, y la segunda son los

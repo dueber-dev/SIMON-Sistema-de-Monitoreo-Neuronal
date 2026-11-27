@@ -31,7 +31,7 @@ OUT = RAIZ / 'entrega' / 'final'
 FIG = OUT / 'figuras'
 FIG.mkdir(parents=True, exist_ok=True)
 
-REALES = [6, 7, 8, 10, 12, 22, 25, 35, 63, 64, 65, 66]     # al aire libre, panel conectado
+REALES = [6, 7, 8, 10, 12, 22, 25, 35, 63, 64, 65, 66, 67]     # al aire libre, panel conectado
 OSCURAS = [2, 3, 14, 20, 26, 27, 31, 39, 57]               # bajo techo / de noche (offset)
 EXCLUIDAS = [21, 24, 37, 40, 43, 46, 49, 52]               # cargadas por migración (sintéticas)
 AREA = 110e-4                                              # m²
@@ -142,19 +142,25 @@ mm = madr.groupby('hora_fin')['T'].mean().reset_index().merge(om, left_on='hora_
 RES['lm35_amanecer'] = [dict(hora=str(a.hora_fin), LM35=round(a.T, 2), T_amb_OpenMeteo=a.T_amb) for a in mm.itertuples()]
 
 # ---------------------------------------------------------------- 4. figuras de campo
-fig, ax = plt.subplots(4, 1, figsize=(9, 9), sharex=True)
-s35 = s35.set_index('t').resample('5s').mean(numeric_only=True).reset_index()   # huecos -> NaN, sin líneas falsas
-t = s35.t
-ax[0].plot(t, s35.P, color=C[0], lw=0.8); ax[0].set_ylabel('Potencia (mW)')
-ax[1].plot(t, s35.I, color=C[0], lw=0.8); ax[1].set_ylabel('Corriente (mA)')
-ax1b = ax[1]
-ax[2].plot(t, s35['T'], color=C[1], lw=1.0); ax[2].set_ylabel('Temp. LM35 (°C)')
-ax[3].plot(t, s35.L, color=C[2], lw=1.0); ax[3].set_ylabel('LDR (%)'); ax[3].set_ylim(78, 101)
-ax[3].axhline(100, color=MUTED, lw=0.8, ls='--'); ax[3].text(t.iloc[50], 100.3, 'saturación', color=MUTED, fontsize=8)
-ax[3].set_xlabel('Hora local, 13 de noviembre de 2026')
-ax[3].xaxis.set_major_formatter(matplotlib.dates.DateFormatter('%H:%M'))
-fig.suptitle('Sesión 35: registro a 1 Hz con el panel limpio a 50° (13 568 lecturas)', x=0.01, ha='left', fontsize=11)
-fig.tight_layout(); guardar(fig, 'f01_serie_sesion35')
+def serie(sid, fecha, nombre, ylim_ldr=(78, 101)):
+    g = raw[raw.sesion == sid]
+    n = len(g)
+    g = g.set_index('t').resample('5s').mean(numeric_only=True).reset_index()   # huecos -> NaN, sin líneas falsas
+    fig, ax = plt.subplots(4, 1, figsize=(9, 9), sharex=True)
+    t = g.t
+    ax[0].plot(t, g.P, color=C[0], lw=0.8); ax[0].set_ylabel('Potencia (mW)')
+    ax[1].plot(t, g.I, color=C[0], lw=0.8); ax[1].set_ylabel('Corriente (mA)')
+    ax[2].plot(t, g['T'], color=C[1], lw=1.0); ax[2].set_ylabel('Temp. LM35 (°C)')
+    ax[3].plot(t, g.L, color=C[2], lw=1.0); ax[3].set_ylabel('LDR (%)'); ax[3].set_ylim(*ylim_ldr)
+    ax[3].axhline(100, color=MUTED, lw=0.8, ls='--')
+    ax[3].set_xlabel(f'Hora local, {fecha}')
+    ax[3].xaxis.set_major_formatter(matplotlib.dates.DateFormatter('%H:%M'))
+    fig.suptitle(f'Sesión {sid}: registro a 1 Hz con el panel a 50° ({n:,} lecturas)'.replace(',', ' '), x=0.01, ha='left', fontsize=11)
+    fig.tight_layout(); guardar(fig, nombre)
+
+
+serie(35, '13 de noviembre de 2026', 'f01_serie_sesion35')
+serie(67, '26 de noviembre de 2026', 'f12_serie_sesion67', ylim_ldr=(-3, 103))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 4))
 ax[0].scatter(hc.GTI, hc.I, s=28, color=C[0], edgecolor='white', linewidth=0.8, zorder=3)

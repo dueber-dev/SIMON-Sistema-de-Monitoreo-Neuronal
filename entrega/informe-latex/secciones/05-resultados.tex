@@ -37,7 +37,7 @@ pérdida de $I_{sc}$ con sombra y caída de $V_{oc}$ con calor. Con eso se compl
 Mientras tanto, la \cref{fig:iv} muestra la curva del modelo de un diodo (\cref{eq:diodo}) ajustada a los
 valores medidos de $V_{oc}$ e $I_{sc}$, \asumido{con $n=1.3$, 12 celdas, $R_s = 1.2~\Omega$ y $R_{sh} = 400~\Omega$,
 valores típicos de un minipanel}, junto con las curvas a \SI{60}{\degreeCelsius} y a
-\SI{500}{\watt\per\square\meter}. Sobre ellas están los 24\,398 puntos de operación que midió SIMON.
+\SI{500}{\watt\per\square\meter}. Sobre ellas están los 72\,059 puntos de operación que midió SIMON.
 
 \begin{figure}[H]
   \centering
@@ -71,8 +71,8 @@ $-0.39\%/\si{\degreeCelsius}$; ese número sale de los coeficientes supuestos y 
 modelo con la teoría (\cref{sec:marco}).
 
 \subsubsection{Punto de operación con la carga de \SI{30}{\ohm}}
-La mediana de $V/I$ en todas las lecturas con $I > \SI{20}{\milli\ampere}$ es \SI{29.88}{\ohm} (percentiles 5 y
-95: 29.74 y \SI{30.55}{\ohm}), consistente con los tres resistores de \SI{10}{\ohm}. Todos los puntos medidos caen
+La mediana de $V/I$ en todas las lecturas con $I > \SI{20}{\milli\ampere}$ es \SI{29.87}{\ohm} (percentiles 5 y
+95: 29.74 y \SI{30.38}{\ohm}), consistente con los tres resistores de \SI{10}{\ohm}. Todos los puntos medidos caen
 sobre la recta $V = \SI{30}{\ohm}\cdot I$ (\cref{fig:iv}) y ninguno supera \SI{4.1}{\volt}, por debajo de
 $V_{mp} \approx \SI{5.2}{\volt}$: el panel trabaja en la zona plana de la curva, donde se comporta como fuente de
 corriente y $P \approx I^2 R$. Esto tiene dos consecuencias: la corriente es casi proporcional a la irradiancia,
@@ -113,17 +113,28 @@ Open-Meteo \cite{openmeteo}, con resolución horaria. La \cref{tab:eficiencia} c
     \toprule
     \textbf{Sesión} & \textbf{Hora (fin)} & $\bar I$ (\si{\milli\ampere}) & $\bar P$ (\si{\milli\watt}) & $T_{panel}$ (\si{\degreeCelsius}) & $T_{amb}$ (\si{\degreeCelsius}) & $G$ (\si{\watt\per\square\meter}) & $\eta$ (\%) \\
     \midrule
-    35 & 13 nov, 09:00 & 65.4 & 138.9 & 41.1 & 27.7 & 632 & 2.00 \\
-    35 & 13 nov, 11:00 & 60.8 & 136.8 & 42.0 & 29.7 & 860 & 1.45 \\
-    65 & 25 nov, 11:00 & 76.4 & 192.5 & 43.2 & 28.7 & 696 & 2.52 \\
-    \bottomrule
+35 & 13 nov, 09:00 & 65.4 & 138.9 & 41.1 & 27.7 & 632 & 2.00 \\
+35 & 13 nov, 11:00 & 60.8 & 136.8 & 42.0 & 29.7 & 860 & 1.45 \\
+65 & 25 nov, 11:00 & 76.4 & 192.5 & 43.2 & 28.7 & 696 & 2.52 \\
+66 & 25 nov, 12:00 & 67.8 & 152.2 & 41.7 & 28.3 & 727 & 1.90 \\
+66 & 25 nov, 13:00 & 56.6 & 99.8 & 40.3 & 29.2 & 668 & 1.36 \\
+66 & 25 nov, 14:00 & 39.7 & 53.5 & 36.9 & 29.7 & 692 & 0.70 \\
+66 & 25 nov, 15:00 & 32.4 & 34.1 & 34.8 & 29.6 & 624 & 0.50 \\
+67 & 26 nov, 10:00 & 84.0 & 210.5 & 44.2 & 26.8 & 834 & 2.29 \\
+67 & 26 nov, 11:00 & 84.2 & 211.7 & 45.4 & 28.3 & 946 & 2.04 \\
+67 & 26 nov, 12:00 & 79.2 & 187.5 & 43.6 & 29.2 & 1002 & 1.70 \\
+67 & 26 nov, 13:00 & 72.9 & 160.4 & 42.1 & 29.5 & 985 & 1.48 \\
+67 & 26 nov, 14:00 & 65.6 & 130.1 & 37.1 & 29.8 & 893 & 1.32 \\
+67 & 26 nov, 15:00 & 57.9 & 101.3 & 36.3 & 29.4 & 723 & 1.27 \\
+67 & 26 nov, 16:00 & 32.7 & 34.0 & 33.1 & 28.5 & 483 & 0.64 \\
+\bottomrule
   \end{tabular}\end{adjustbox}
 \end{table}
 
-La eficiencia en operación quedó entre 1.45 y 2.52\% frente a 9.09\% nominal. La diferencia tiene tres causas:
+La eficiencia en operación quedó entre 0.50 y 2.52\% (mediana 1.46\%) frente a 9.09\% nominal. La diferencia tiene tres causas:
 la carga de \SI{30}{\ohm} lleva al panel lejos del MPP ($\approx 45\%$ de la potencia máxima); el panel opera
 16--\SI{18}{\degreeCelsius} sobre STC ($\approx -7\%$); y la irradiancia de referencia es un promedio horario de un
-modelo, que no ve las nubes locales. Con tres horas comparables el resultado es indicativo.
+modelo, que no ve las nubes locales. Además, la eficiencia cae por la tarde aunque la irradiancia de referencia siga alta (el 25 de noviembre a las 15:00 hubo \SI{625}{\watt\per\square\meter} y solo \SI{34}{\milli\watt}), lo que apunta a sombra del sitio en esas horas (\cref{sec:res-campo}). Con 14 horas comparables el resultado es indicativo.
 
 \subsubsection{Fuentes de error}
 Nubes durante un barrido manual; calentamiento del panel durante la prueba ($V_{oc}$ baja $\approx\SI{20}{\milli\volt}$
@@ -131,8 +142,8 @@ por grado); resistencia de cables y borneras (\SI{0.2}{\ohm} restan \SI{30}{\mil
 orientación del azimut a ojo, y tolerancia de los resistores de carga ($\pm 5\%$).
 
 \subsection{Registro de campo}\label{sec:res-campo}
-La \cref{tab:sesiones} lista las 12 sesiones reales, medidas por el ESP32 al aire libre con el panel conectado:
-24\,398 lecturas y 7.63 horas en cuatro días. Las demás sesiones de la base de datos son pruebas bajo techo, de
+La \cref{tab:sesiones} lista las 13 sesiones reales, medidas por el ESP32 al aire libre con el panel conectado:
+72\,059 lecturas y 21.6 horas en cinco días. Las demás sesiones de la base de datos son pruebas bajo techo, de
 noche o de conexión, y se usaron para medir el offset en oscuridad.
 
 \begin{table}[H]
@@ -155,8 +166,9 @@ noche o de conexión, y se usaron para medir el offset en oscuridad.
 63 & 11-25 & 09:42--09:56 & 14.5 & 815 & 3.05 & 102.4 & 312.1 & 31.9--46.1 & 100.0 \\
 64 & 11-25 & 09:56--09:59 & 2.6 & 150 & 2.64 & 88.8 & 234.1 & 39.8--44.3 & 100.0 \\
 65 & 11-25 & 09:59--10:39 & 40.9 & 2371 & 3.00 & 100.7 & 301.8 & 35.0--49.2 & 92.2 \\
-66 & 11-25 & 10:39--11:00 & 20.8 & 1191 & 4.09 & 136.8 & 559.8 & 33.4--43.5 & 95.5 \\
-    \bottomrule
+66 & 11-25 & 10:39--15:02 & 262.1 & 15009 & 4.09 & 136.8 & 559.8 & 31.6--48.5 & 81.2 \\
+67 & 11-26 & 08:36--18:30 & 593.5 & 33843 & 3.98 & 133.5 & 530.9 & 24.6--49.8 & 68.4 \\
+\bottomrule
   \end{tabular}\end{adjustbox}
 \end{table}
 
@@ -174,6 +186,24 @@ corriente sube a 65--\SI{75}{\milli\ampere} y la temperatura del panel pasa de 2
   \caption{Sesión 35: potencia, corriente, temperatura y luz de la LDR. El hueco de 08:50 a 09:25 es una pérdida de
            conexión; antes de las 08:05 el panel estaba a la sombra de edificios.}
   \label{fig:serie35}
+\end{figure}
+
+La sesión 67 (26 de noviembre, \cref{fig:serie67}) es una jornada completa: \SI{9.9}{\hour} y 33\,843 lecturas sin un solo corte de
+más de un minuto, alimentada por el power bank y transmitiendo por Wi-Fi, mientras la ESP32-CAM fotografiaba el panel
+(\cref{fig:camara}). Es la evidencia de operación sostenida y autónoma del prototipo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{f12_serie_sesion67}
+  \caption{Sesión 67: jornada completa del 26 de noviembre. La LDR marca 100\% hasta las 15:20 aunque la potencia baja desde las 11:00.}
+  \label{fig:serie67}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{foto_esp32cam}
+  \caption{Fotografía tomada por la ESP32-CAM del panel instalado (26 de noviembre de 2026, $640\times480$).}
+  \label{fig:camara}
 \end{figure}
 
 \subsection{Resolución, ruido, calibración e incertidumbre}\label{sec:res-metrologia}
@@ -202,7 +232,7 @@ noche.
 
 El INA219 marca \SI{0.60}{\milli\ampere} sin luz, por encima de la zona muerta del firmware: es despreciable a pleno sol
 (0.6\% de \SI{100}{\milli\ampere}) pero domina con poca luz, por lo que se propone restarlo en el dashboard. La potencia
-que envía el firmware coincide con $V \times I$ en 0.005\% en promedio, lo que confirma que no hay errores de redondeo
+que envía el firmware coincide con $V \times I$ en 0.004\% en promedio, lo que confirma que no hay errores de redondeo
 ni de transmisión hasta la base de datos.
 
 \subsubsection{Validación contra instrumentos de referencia}
@@ -234,7 +264,9 @@ Práctica 3 (carga de 100~$\Omega$), no una comparación con el dashboard (\cref
 Comparando los minutos de sol directo estable de la sesión 35 con la irradiancia de cielo despejado calculada para San
 Salvador en el plano del panel (posición solar de la NOAA, modelo de Haurwitz y modelo isotrópico), se obtuvo una
 corriente de \SI{101.6}{\milli\ampere} por cada \SI{1000}{\watt\per\square\meter} (error del ajuste
-$\pm\SI{5.2}{\milli\ampere}$), y la inclinación de \SI{50}{\degree} ajustó mejor que 30 o \SI{40}{\degree}.
+$\pm\SI{5.2}{\milli\ampere}$), y la inclinación de \SI{50}{\degree} ajustó mejor que 30 o \SI{40}{\degree}. Contra la irradiancia horaria de Open-Meteo, con
+14 horas de datos, la pendiente es \SI{81.4}{\milli\ampere} por cada \SI{1000}{\watt\per\square\meter} ($R^2 = 0.53$): el orden de magnitud
+coincide, y la dispersión viene de comparar minutos locales con un promedio horario de un modelo.
 
 \begin{figure}[H]
   \centering
@@ -244,7 +276,9 @@ $\pm\SI{5.2}{\milli\ampere}$), y la inclinación de \SI{50}{\degree} ajustó mej
 \end{figure}
 
 La \cref{fig:ldr} muestra que la LDR responde de forma monótona hasta $\approx\SI{650}{\watt\per\square\meter}$ y luego se
-satura: en la sesión 35 pasó el 36\% del tiempo en 100\% y en las sesiones del 25 de noviembre más del 90\%. Por
+satura: en la sesión 35 pasó el 36\% del tiempo en 100\%, en las sesiones del 25 de noviembre más del 80\% y el 26 de
+noviembre marcó 100\% sin interrupción de 08:40 a 15:20, mientras la corriente del panel bajaba de 85 a \SI{40}{\milli\ampere}
+(\cref{fig:serie67}). Por
 encima de ese nivel no distingue 650 de \SI{1100}{\watt\per\square\meter}, y esa es la principal limitación del modelo
 (\cref{sec:res-modelos}). La irradiancia estimada con la corriente del panel no se usa en la eficiencia: si $G$ sale de la
 misma corriente que produce la potencia, $\eta = VI/(cIA) = V/(cA)$, y la suciedad pasaría por ``menos sol''.
@@ -270,7 +304,7 @@ A \SI{100}{\milli\ampere} da $\pm 1.3\%$ y a \SI{20}{\milli\ampere}, $\pm 3.1\%$
 domina la irradiancia, cuyo error con la LDR saturada es de decenas de por ciento.
 
 \subsection{Modelo predictivo}\label{sec:res-modelos}
-La \cref{tab:modelos} compara los cinco modelos sobre los 415 minutos reales (\cref{sec:met-modelo}).
+La \cref{tab:modelos} compara los cinco modelos sobre los 1\,247 minutos reales (\cref{sec:met-modelo}).
 
 \begin{table}[H]
   \centering
@@ -282,12 +316,12 @@ La \cref{tab:modelos} compara los cinco modelos sobre los 415 minutos reales (\c
     \toprule
     \textbf{Modelo} & \textbf{MAE} & \textbf{RMSE} & $R^2$ & \textbf{MAPE} (\%) & \textbf{MAE LODO} & $R^2$ \textbf{LODO} \\
     \midrule
-Física $k\,G\,[1+\gamma(T-25)]$ & 27.0 & 49.0 & 0.73 & 27.9 & 31.2 & 0.70 \\
-Polinomial ($G$, $G^2$, $T$) & 568.8 & 1895.2 & $-$407.08 & 28.5 & 2822.2 & $-$4251.80 \\
-Gradient boosting & 28.1 & 56.1 & 0.64 & 35.1 & 37.8 & 0.56 \\
-Red neuronal MLP (32--16) & 25.7 & 49.6 & 0.72 & 30.4 & 57.2 & 0.46 \\
-Híbrido física + GB & 23.7 & 49.6 & 0.72 & 30.0 & 41.9 & 0.56 \\
-    \bottomrule
+Física $k\,G\,[1+\gamma(T-25)]$ & 27.0 & 43.4 & 0.74 & 24.5 & 27.8 & 0.74 \\
+Polinomial ($G$, $G^2$, $T$) & 832.4 & 2674.0 & $-$980.77 & 28.5 & 42.1 & 0.59 \\
+Gradient boosting & 55.5 & 80.9 & 0.10 & 68.7 & 33.8 & 0.68 \\
+Red neuronal MLP (32--16) & 45.7 & 66.0 & 0.40 & 55.5 & 38.5 & 0.62 \\
+Híbrido física + GB & 45.8 & 68.1 & 0.36 & 55.7 & 39.5 & 0.58 \\
+\bottomrule
   \end{tabular}\end{adjustbox}
 \end{table}
 
@@ -298,12 +332,13 @@ Híbrido física + GB & 23.7 & 49.6 & 0.72 & 30.0 & 41.9 & 0.56 \\
   \label{fig:modelos}
 \end{figure}
 
-La fórmula física fue el mejor modelo con datos reales en las dos validaciones ($R^2 = 0.73$ y $0.70$;
+La fórmula física fue el mejor modelo con datos reales en las dos validaciones ($R^2 = 0.74$ en ambas;
 \cref{fig:modelos}). Los modelos de aprendizaje automático ganan en datos sintéticos (gradient boosting: $R^2 = 0.98$ en
-validación cruzada por sesiones), pero esa ventaja no pasa a los datos reales. La causa principal es la LDR saturada: en la
+validación cruzada por sesiones), pero esa ventaja no pasa a los datos reales ($R^2 = 0.10$); entrenado solo con
+datos reales mejora a 0.68, todavía por debajo de la fórmula física. La causa principal es la LDR saturada: en la
 mayoría de los minutos con sol marca 100\%, así que la variable más informativa no distingue 650 de
-\SI{1000}{\watt\per\square\meter} y el modelo predice el promedio que vio. La regresión polinomial falla por extrapolación:
-el término $G^2$ crece sin control fuera del rango de entrenamiento.
+\SI{1000}{\watt\per\square\meter} y el modelo predice el promedio que vio. La regresión polinomial entrenada con sintéticos falla por
+extrapolación: el término $G^2$ crece sin control fuera del rango de entrenamiento.
 
 \begin{figure}[H]
   \centering
@@ -323,8 +358,8 @@ la potencia real oscila con las nubes, y la fórmula física subestima porque su
   \label{fig:importancia}
 \end{figure}
 
-La \cref{fig:importancia} pondera el impacto de cada variable: la luz de la LDR explica casi todo (\SI{66.9}{\milli\watt} de
-aumento del MAE al permutarla), seguida de la hora (6.0) y la temperatura (1.7); el ángulo no aporta porque en todas las
+La \cref{fig:importancia} pondera el impacto de cada variable: la luz de la LDR explica casi todo (\SI{47.3}{\milli\watt} de
+aumento del MAE al permutarla), seguida de la temperatura (1.2); la hora no aporta en los datos reales; el ángulo no aporta porque en todas las
 sesiones reales fue \SI{50}{\degree}. Que la temperatura pese poco es coherente con la física: con la carga de \SI{30}{\ohm}
 el panel opera como fuente de corriente e $I_{sc}$ casi no depende de la temperatura ($+0.05\%/\si{\degreeCelsius}$); el
 efecto de $-0.4\%/\si{\degreeCelsius}$ aparece en el MPP, que este circuito no alcanza.
@@ -382,11 +417,13 @@ y 0.799 con polvo ligero. Esto valida la lógica, no el sistema real.
   \label{fig:alerta}
 \end{figure}
 
-Con datos reales el panel estuvo siempre limpio, así que toda alerta es falsa. La mediana de $PR$ fue 0.90 (percentiles 5 y 95:
-0.13 y 1.17), pero el 38.5\% de los minutos y 10 de 19 ventanas de \SI{10}{\minute} quedaron bajo 0.85
-(\cref{fig:prreal}). Casi todos corresponden a la sombra de edificios antes de las 08:05 y a nubes, momentos en que la LDR,
-saturada, sigue viendo luz mientras el panel no. La banda del 95\% de los residuos del gradient boosting va de $-238$ a
-$+37$~\si{\milli\watt}: hoy la predicción es demasiado incierta para alertar minuto a minuto, y la alerta debe evaluarse
+En los datos reales el panel no se ensució a propósito. La mediana de $PR$ fue 0.63 (percentiles 5 y 95:
+0.24 y 1.15), y el 70.6\% de los minutos y 61 de 80 ventanas de \SI{10}{\minute} quedaron bajo 0.85
+(\cref{fig:prreal}). Las caídas se concentran en la sombra de edificios temprano y en las tardes: el 26 de noviembre la potencia
+bajó de forma sostenida desde las 11:00 mientras la LDR seguía en 100\% (\cref{fig:serie67}), y la foto de la cámara muestra una
+pared junto al panel (\cref{fig:camara}). Parte de esas alertas puede ser sombra real del sitio, pero sin una referencia de luz
+que no se sature no se puede separar de una falsa alarma. La banda del 95\% de los residuos del gradient boosting va de $-193$ a
+$+30$~\si{\milli\watt}: hoy la predicción es demasiado incierta para alertar minuto a minuto, y la alerta debe evaluarse
 con $PR$ diario o de varias horas y solo con sol directo.
 
 \faltante{Una sesión real con el panel ensuciado (talco o tierra cernida, con la LDR tapada al echar el polvo) y otra con sombra
@@ -399,7 +436,7 @@ proyecta cuándo cruza el umbral, con una banda del 95\% a partir del error est�
   PR(d) = b_0 + b_1 d, \qquad d_{mant} = \frac{0.85 - PR_{hoy}}{b_1}, \qquad b_1 \pm 1.96\,\mathrm{se}(b_1)
   \label{eq:proyeccion}
 \end{equation}
-La vista Predicción del dashboard muestra esa fecha y su banda. Con cuatro días reales separados por semanas, en horarios
+La vista Predicción del dashboard muestra esa fecha y su banda. Con cinco días reales separados por semanas, en horarios
 distintos y sin suciedad acumulada, la pendiente no es significativa y la proyección no puede reportarse todavía. La
 degradación intrínseca (0.5--0.8\% por año) tardaría décadas en llevar el $PR$ a 0.85; en la escala de semanas, lo que la
 proyección detecta es la acumulación de polvo, que es lo que decide la limpieza.
@@ -425,7 +462,7 @@ referencia confiable. El método es correcto y el cuello de botella es la medici
     \textbf{Limitación} & \textbf{Mejora propuesta} \\
     \midrule
     La LDR se satura desde $\approx\SI{650}{\watt\per\square\meter}$ y difiere en espectro del silicio. & Bajar R4 a \SI{1}{\kilo\ohm}, o una celda de referencia en cortocircuito con un segundo INA219 \cite{iec60904}. \\
-    Pocos datos reales: 415 minutos en cuatro días, siempre con el panel limpio. & Campaña con sesiones limpias, sucias y con sombra, con bitácora y fotos de la cámara. \\
+    Pocos datos reales: 1\,247 minutos en cinco días, sin sesiones con el panel ensuciado a propósito. & Campaña con sesiones limpias, sucias y con sombra, con bitácora y fotos de la cámara. \\
     LM35 a \SI{3.3}{\volt} (mínimo \SI{4}{\volt}) y sin contacto térmico con la celda. & Alimentarlo a \SI{5}{\volt} o usar un DS18B20 pegado con pasta térmica. \\
     Carga fija: no lleva el panel al MPP ni traza la curva I--V. & Carga electrónica con MOSFET y PWM para barrer la curva periódicamente. \\
     Offset de \SI{0.6}{\milli\ampere} sin corregir. & Restarlo en el dashboard o pasar al INA226. \\
