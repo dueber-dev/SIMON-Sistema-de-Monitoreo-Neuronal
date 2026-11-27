@@ -1,0 +1,404 @@
+{
+ "sesiones": [
+  {
+   "sesion": 6,
+   "fecha": "2026-10-28",
+   "inicio": "10:13",
+   "fin": "10:14",
+   "minutos": 1.5,
+   "lecturas": 55,
+   "cadencia_s": 1.0,
+   "Vmax": 2.716,
+   "Imax": 91.4,
+   "Pmax": 248.24,
+   "Tmin": 14.2,
+   "Tmax": 14.2,
+   "ldr_sat_pct": 70.9
+  },
+  {
+   "sesion": 7,
+   "fecha": "2026-10-28",
+   "inicio": "10:16",
+   "fin": "10:17",
+   "minutos": 0.8,
+   "lecturas": 40,
+   "cadencia_s": 1.0,
+   "Vmax": 2.172,
+   "Imax": 73.0,
+   "Pmax": 158.26,
+   "Tmin": 39.9,
+   "Tmax": 41.7,
+   "ldr_sat_pct": 100.0
+  },
+  {
+   "sesion": 8,
+   "fecha": "2026-10-28",
+   "inicio": "10:21",
+   "fin": "10:41",
+   "minutos": 19.7,
+   "lecturas": 986,
+   "cadencia_s": 1.0,
+   "Vmax": 2.664,
+   "Imax": 89.32,
+   "Pmax": 237.95,
+   "Tmin": 37.3,
+   "Tmax": 51.3,
+   "ldr_sat_pct": 91.1
+  },
+  {
+   "sesion": 10,
+   "fecha": "2026-10-28",
+   "inicio": "10:41",
+   "fin": "10:50",
+   "minutos": 8.6,
+   "lecturas": 496,
+   "cadencia_s": 1.0,
+   "Vmax": 4.052,
+   "Imax": 135.92,
+   "Pmax": 550.75,
+   "Tmin": 37.2,
+   "Tmax": 51.1,
+   "ldr_sat_pct": 11.9
+  },
+  {
+   "sesion": 12,
+   "fecha": "2026-10-28",
+   "inicio": "11:07",
+   "fin": "11:09",
+   "minutos": 1.6,
+   "lecturas": 90,
+   "cadencia_s": 1.0,
+   "Vmax": 3.956,
+   "Imax": 132.72,
+   "Pmax": 525.04,
+   "Tmin": 37.3,
+   "Tmax": 43.5,
+   "ldr_sat_pct": 65.6
+  },
+  {
+   "sesion": 22,
+   "fecha": "2026-11-12",
+   "inicio": "15:58",
+   "fin": "16:11",
+   "minutos": 13.7,
+   "lecturas": 745,
+   "cadencia_s": 1.0,
+   "Vmax": 0.724,
+   "Imax": 24.0,
+   "Pmax": 17.38,
+   "Tmin": 29.0,
+   "Tmax": 30.0,
+   "ldr_sat_pct": 0.0
+  },
+  {
+   "sesion": 25,
+   "fecha": "2026-11-12",
+   "inicio": "16:35",
+   "fin": "17:41",
+   "minutos": 66.1,
+   "lecturas": 3891,
+   "cadencia_s": 1.0,
+   "Vmax": 0.7,
+   "Imax": 23.32,
+   "Pmax": 16.32,
+   "Tmin": 26.1,
+   "Tmax": 30.5,
+   "ldr_sat_pct": 5.2
+  },
+  {
+   "sesion": 35,
+   "fecha": "2026-11-13",
+   "inicio": "06:59",
+   "fin": "11:27",
+   "minutos": 267.2,
+   "lecturas": 13568,
+   "cadencia_s": 1.0,
+   "Vmax": 4.048,
+   "Imax": 135.92,
+   "Pmax": 550.2,
+   "Tmin": 24.1,
+   "Tmax": 51.9,
+   "ldr_sat_pct": 36.3
+  },
+  {
+   "sesion": 63,
+   "fecha": "2026-11-25",
+   "inicio": "09:42",
+   "fin": "09:56",
+   "minutos": 14.5,
+   "lecturas": 815,
+   "cadencia_s": 1.0,
+   "Vmax": 3.048,
+   "Imax": 102.4,
+   "Pmax": 312.12,
+   "Tmin": 31.9,
+   "Tmax": 46.1,
+   "ldr_sat_pct": 100.0
+  },
+  {
+   "sesion": 64,
+   "fecha": "2026-11-25",
+   "inicio": "09:56",
+   "fin": "09:59",
+   "minutos": 2.6,
+   "lecturas": 150,
+   "cadencia_s": 1.0,
+   "Vmax": 2.64,
+   "Imax": 88.8,
+   "Pmax": 234.08,
+   "Tmin": 39.8,
+   "Tmax": 44.3,
+   "ldr_sat_pct": 100.0
+  },
+  {
+   "sesion": 65,
+   "fecha": "2026-11-25",
+   "inicio": "09:59",
+   "fin": "10:39",
+   "minutos": 40.9,
+   "lecturas": 2371,
+   "cadencia_s": 1.0,
+   "Vmax": 3.0,
+   "Imax": 100.72,
+   "Pmax": 301.76,
+   "Tmin": 35.0,
+   "Tmax": 49.2,
+   "ldr_sat_pct": 92.2
+  },
+  {
+   "sesion": 66,
+   "fecha": "2026-11-25",
+   "inicio": "10:39",
+   "fin": "11:00",
+   "minutos": 20.8,
+   "lecturas": 1191,
+   "cadencia_s": 1.0,
+   "Vmax": 4.092,
+   "Imax": 136.8,
+   "Pmax": 559.79,
+   "Tmin": 33.4,
+   "Tmax": 43.5,
+   "ldr_sat_pct": 95.5
+  }
+ ],
+ "total": {
+  "lecturas": 24398,
+  "horas": 7.63,
+  "sesiones": 12,
+  "dias": 4
+ },
+ "carga_ohm": {
+  "mediana": 29.88,
+  "p5": 29.74,
+  "p95": 30.55
+ },
+ "P_vs_VI": {
+  "error_medio_pct": 0.005
+ },
+ "offset_oscuridad": {
+  "I_mA_mediana": 0.6,
+  "I_mA_p95": 0.92,
+  "V_mediana": 0.02,
+  "lecturas": 7636
+ },
+ "resolucion_observada": {
+  "V_V": 0.004,
+  "I_mA": 0.08,
+  "T_C": 0.1,
+  "L_pct": 0.1
+ },
+ "ruido_30s_mediana": {
+  "V": 0.0032,
+  "I": 0.1749,
+  "T": 0.103,
+  "L": 0.0547
+ },
+ "irradiancia_ref": {
+  "fuente": "Open-Meteo (modelo satelital/numérico), GTI 50° sur, promedio horario",
+  "horas": 3,
+  "I_mA_por_1000Wm2": 90.4,
+  "R2": -3.178,
+  "rmse_mA": 13.41
+ },
+ "eficiencia_operacion": {
+  "eta_nominal_pct": 9.09,
+  "eta_op_mediana_pct": 2.0,
+  "eta_op_min": 1.45,
+  "eta_op_max": 2.52
+ },
+ "calentamiento": {
+  "dT_por_Wm2": -0.0065,
+  "ordenada": 18.19,
+  "dT_mediana": 13.4
+ },
+ "horas_ref": [
+  {
+   "sesion": 35,
+   "hora_fin": "2026-11-13 09:00:00",
+   "cobertura": 0.826,
+   "I": 65.416,
+   "P": 138.854,
+   "T": 41.125,
+   "L": 98.723,
+   "GTI": 631.9,
+   "T_amb": 27.7,
+   "eta_pct": 1.998
+  },
+  {
+   "sesion": 35,
+   "hora_fin": "2026-11-13 11:00:00",
+   "cobertura": 0.988,
+   "I": 60.772,
+   "P": 136.778,
+   "T": 42.016,
+   "L": 98.249,
+   "GTI": 860.0,
+   "T_amb": 29.7,
+   "eta_pct": 1.446
+  },
+  {
+   "sesion": 65,
+   "hora_fin": "2026-11-25 11:00:00",
+   "cobertura": 0.643,
+   "I": 76.419,
+   "P": 192.547,
+   "T": 43.209,
+   "L": 99.698,
+   "GTI": 695.8,
+   "T_amb": 28.7,
+   "eta_pct": 2.516
+  }
+ ],
+ "lm35_amanecer": [
+  {
+   "hora": "2026-11-13 07:00:00",
+   "LM35": 24.47,
+   "T_amb_OpenMeteo": 24.6
+  }
+ ],
+ "iv_modelada": {
+  "25 °C (Voc, Isc de la guía N.º 1)": {
+   "Voc": 6.47,
+   "Isc_mA": 150.5,
+   "Vmp": 5.19,
+   "Imp_mA": 128.6,
+   "Pmax_mW": 667.1,
+   "FF": 0.685
+  },
+  "60 °C (coeficientes típicos del Si)": {
+   "Voc": 5.72,
+   "Isc_mA": 153.2,
+   "Vmp": 4.45,
+   "Imp_mA": 129.6,
+   "Pmax_mW": 576.1,
+   "FF": 0.657
+  },
+  "500 W/m², 25 °C": {
+   "Voc": 6.19,
+   "Isc_mA": 75.3,
+   "Vmp": 4.94,
+   "Imp_mA": 59.1,
+   "Pmax_mW": 291.5,
+   "FF": 0.625
+  }
+ },
+ "modelos": [
+  {
+   "modelo": "fisico (k·G·(1+γΔT))",
+   "sint→real MAE_mW": 27.026,
+   "sint→real RMSE_mW": 49.027,
+   "sint→real R2": 0.727,
+   "sint→real MAPE_>50mW_%": 27.862,
+   "LODO real MAE_mW": 31.226,
+   "LODO real RMSE_mW": 50.959,
+   "LODO real R2": 0.705,
+   "LODO real MAPE_>50mW_%": 29.123
+  },
+  {
+   "modelo": "lineal (G, G², T)",
+   "sint→real MAE_mW": 568.752,
+   "sint→real RMSE_mW": 1895.152,
+   "sint→real R2": -407.079,
+   "sint→real MAPE_>50mW_%": 28.461,
+   "LODO real MAE_mW": 2822.215,
+   "LODO real RMSE_mW": 6117.999,
+   "LODO real R2": -4251.799,
+   "LODO real MAPE_>50mW_%": 183.148
+  },
+  {
+   "modelo": "gradient boosting",
+   "sint→real MAE_mW": 28.056,
+   "sint→real RMSE_mW": 56.134,
+   "sint→real R2": 0.642,
+   "sint→real MAPE_>50mW_%": 35.054,
+   "LODO real MAE_mW": 37.784,
+   "LODO real RMSE_mW": 62.054,
+   "LODO real R2": 0.562,
+   "LODO real MAPE_>50mW_%": 42.741
+  },
+  {
+   "modelo": "MLP 2 capas (32-16)",
+   "sint→real MAE_mW": 25.697,
+   "sint→real RMSE_mW": 49.598,
+   "sint→real R2": 0.721,
+   "sint→real MAPE_>50mW_%": 30.373,
+   "LODO real MAE_mW": 57.165,
+   "LODO real RMSE_mW": 69.144,
+   "LODO real R2": 0.457,
+   "LODO real MAPE_>50mW_%": 33.385
+  },
+  {
+   "modelo": "hibrido fisico + GB",
+   "sint→real MAE_mW": 23.707,
+   "sint→real RMSE_mW": 49.637,
+   "sint→real R2": 0.72,
+   "sint→real MAPE_>50mW_%": 30.003,
+   "LODO real MAE_mW": 41.944,
+   "LODO real RMSE_mW": 61.94,
+   "LODO real R2": 0.564,
+   "LODO real MAPE_>50mW_%": 40.274
+  }
+ ],
+ "minutos_reales": 415,
+ "dias_reales": [
+  "2026-10-28",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-25"
+ ],
+ "importancia_mW": {
+  "Hora (seno)": -0.17,
+  "Ángulo": 0.0,
+  "Temperatura": 1.67,
+  "Hora (coseno)": 6.02,
+  "Luz LDR": 66.89
+ },
+ "pr_real": {
+  "minutos": 187,
+  "mediana": 0.9,
+  "p5": 0.132,
+  "p95": 1.169,
+  "falsas_alarmas_min_pct": 38.5,
+  "ventanas_10min": 19,
+  "falsas_alarmas_ventanas": 10
+ },
+ "residuos_gb": {
+  "media": -41.0,
+  "sd": 71.76,
+  "banda95": [
+   -237.9,
+   37.3
+  ]
+ },
+ "detector_sintetico": {
+  "tp": 21,
+  "fp": 1,
+  "fn": 0,
+  "tn": 81,
+  "mediana_por_estado": {
+   "limpio": 0.998,
+   "polvo_ligero": 0.799,
+   "sombra_parcial": 1.014
+  }
+ }
+}
