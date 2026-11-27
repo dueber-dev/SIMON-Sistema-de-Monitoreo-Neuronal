@@ -1,0 +1,136 @@
+% =====================================================================
+%  PLANTILLA DE INFORME DE PROYECTO — Curso de Semiconductores (PBL)
+%  Compilador en Overleaf: pdfLaTeX  (Menú > Settings > Compiler)
+%  Archivo principal: main.tex
+% ---------------------------------------------------------------------
+%  ESTRUCTURA DEL PROYECTO
+%    main.tex            -> preámbulo + orden de las secciones (este archivo)
+%    portada.tex         -> portada institucional
+%    secciones/*.tex     -> una sección por archivo (cada integrante edita la suya)
+%    figuras/            -> imágenes (.pdf, .png, .jpg)
+%    referencias.bib     -> base de datos bibliográfica (BibTeX)
+%
+%  TALLER: las líneas que empiezan con "%" son comentarios; LaTeX las ignora.
+%  Úselas para dejar notas al equipo sin que aparezcan en el PDF.
+% =====================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+% ---------------- 1. Idioma y codificación ---------------------------
+\usepackage[utf8]{inputenc}            % acentos y ñ escritos directamente
+\usepackage[T1]{fontenc}               % fuentes con acentos correctos
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+%   es-tabla        -> "Tabla" en lugar de "Cuadro"
+%   es-nodecimaldot -> 3.3 se escribe con punto decimal
+
+% ---------------- 2. Página y tipografía -----------------------------
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{setspace}\onehalfspacing   % interlineado 1.5
+\usepackage{parskip}                   % separa párrafos con espacio, sin sangría
+
+% ---------------- 3. Matemáticas, unidades y circuitos ---------------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}                   % \SI{3.3}{\volt}, \SI{4.7}{\kilo\ohm}
+\sisetup{output-decimal-marker={.}, per-mode=symbol}
+\usepackage[american,siunitx]{circuitikz}  % dibujar circuitos
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------------- 4. Figuras, tablas y código ------------------------
+\usepackage{graphicx}
+\graphicspath{{figuras/}}              % busca imágenes en la carpeta figuras/
+\usepackage{float}                     % permite [H] = "aquí exactamente"
+\usepackage{caption,subcaption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{booktabs}                  % tablas profesionales (\toprule, \midrule...)
+\usepackage{listings}                  % código fuente en anexos
+
+% ---------------- 5. Colores institucionales -------------------------
+%  Regla de estilo: el TEXTO va en negro; el color solo en acentos
+%  (líneas, bordes, gráficas).
+\usepackage[table]{xcolor}
+\definecolor{inst-azul}{HTML}{038BFF}
+\definecolor{inst-naranja}{HTML}{FF7C00}
+\definecolor{inst-verde}{HTML}{05E379}
+\definecolor{inst-amarillo}{HTML}{FFED00}
+\definecolor{inst-morado}{HTML}{9645FF}
+
+\lstset{basicstyle=\ttfamily\small, frame=leftline, rulecolor=\color{inst-azul},
+        framerule=2pt, numbers=left, numberstyle=\tiny, breaklines=true,
+        literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+% Títulos de sección con una barra de color (texto negro)
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}
+  {\textcolor{inst-azul}{\rule[-0.2ex]{4pt}{1em}}\hspace{6pt}\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+% Encabezado y pie de página
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\TituloCorto}
+\fancyhead[R]{\small\Curso}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrule}{{\color{inst-azul}\hrule height 1pt}}
+
+% ---------------- 6. Hipervínculos (cargar casi al final) ------------
+\usepackage[hidelinks]{hyperref}       % índice y referencias clicables
+\usepackage[spanish,noabbrev]{cleveref} % \cref{fig:x} -> "figura 1"
+\crefname{section}{sección}{secciones}\Crefname{section}{Sección}{Secciones}
+\crefname{subsection}{sección}{secciones}\Crefname{subsection}{Sección}{Secciones}
+\crefname{table}{tabla}{tablas}\Crefname{table}{Tabla}{Tablas}
+\crefname{equation}{ecuación}{ecuaciones}\Crefname{equation}{Ecuación}{Ecuaciones}
+
+% =====================================================================
+%  DATOS DEL PROYECTO — EDITAR AQUÍ (se usan en portada y encabezados)
+% =====================================================================
+\newcommand{\Institucion}{Key Institute}
+\newcommand{\Curso}{Semiconductores}
+\newcommand{\TituloProyecto}{SIMON: sistema de monitoreo y alerta de mantenimiento de un panel fotovoltaico}
+\newcommand{\TituloCorto}{SIMON: Sistema de Monitoreo Neuronal}
+\newcommand{\Grupo}{Equipo SIMON}
+\newcommand{\Docente}{Karen Pimentel}
+\newcommand{\Fecha}{27 de noviembre de 2026}
+
+% ---------------------------------------------------------------------
+%  MARCAS DE TRABAJO DEL EQUIPO (borrar antes de entregar)
+%  \faltante{...}  dato que no existe todavia y hay que medir o aportar
+%  \asumido{...}   supuesto que el equipo debe confirmar
+%  Para ocultarlas todas de golpe, cambie \mostrarnotastrue por \mostrarnotasfalse
+% ---------------------------------------------------------------------
+\newif\ifmostrarnotas \mostrarnotastrue
+\newcommand{\faltante}[1]{\ifmostrarnotas\par\noindent\colorbox{red!15}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{FALTANTE:} #1}}\par\fi}
+\newcommand{\asumido}[1]{\ifmostrarnotas\colorbox{yellow!40}{\small\textbf{ASUMIDO:} #1}\fi}
+\newcommand{\FT}{\ifmostrarnotas\colorbox{red!15}{\scriptsize FALTA}\else ---\fi}
+
+% =====================================================================
+\begin{document}
+
+\input{portada}                 % la portada vive en su propio archivo
+
+\pagenumbering{roman}           % i, ii, iii... para páginas preliminares
+\input{secciones/00-resumen}
+
+\tableofcontents                % se generan solos: compile 2 veces
+\listoffigures
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}          % 1, 2, 3... desde la introducción
+\input{secciones/01-introduccion}
+\input{secciones/02-objetivos}
+\input{secciones/03-marco-teorico}
+\input{secciones/04-metodologia}
+\input{secciones/05-resultados}
+\input{secciones/06-conclusiones}
+
+% ---------------- Referencias (estilo IEEE) --------------------------
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+% ---------------- Anexos ---------------------------------------------
+\appendix
+\input{secciones/07-anexos}
+
+\end{document}

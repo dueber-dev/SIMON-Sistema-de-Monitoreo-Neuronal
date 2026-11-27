@@ -1,0 +1,117 @@
+% =====================================================================
+%  3. MARCO TEÓRICO
+% =====================================================================
+\section{Marco teórico}\label{sec:marco}
+
+\subsection{La unión PN y el efecto fotovoltaico}
+Una celda de silicio es un diodo de gran área formado por una unión PN: silicio tipo P, dopado con
+boro, junto a silicio tipo N, dopado con fósforo. La difusión de portadores mayoritarios deja una
+zona de agotamiento con un campo eléctrico interno que va de N hacia P \cite{neamen2012}. Un fotón
+con energía $E = hc/\lambda$ mayor que la banda prohibida del silicio
+($E_g \approx \SI{1.12}{\electronvolt}$ a \SI{300}{\kelvin}, es decir $\lambda < \SI{1100}{\nano\meter}$)
+genera un par electrón--hueco; el campo de la unión separa las cargas antes de que se recombinen y
+aparece una fotocorriente $I_{ph}$ proporcional al flujo de fotones \cite{pveducation-iv}.
+
+\subsection{Modelo de un diodo de la celda solar}
+La corriente de salida de un panel de $N_s$ celdas en serie se describe con el modelo de un diodo
+\cite{shockley1949,pveducation-iv}:
+\begin{equation}
+  I = I_{ph} - I_0\left[\exp\!\left(\frac{V + I R_s}{n\,N_s\,V_T}\right) - 1\right] - \frac{V + I R_s}{R_{sh}},
+  \qquad V_T = \frac{kT}{q}
+  \label{eq:diodo}
+\end{equation}
+donde $I_0$ es la corriente de saturación inversa, que crece de forma exponencial con la temperatura;
+$n$ el factor de idealidad; $R_s$ la resistencia serie; $R_{sh}$ la resistencia en paralelo, y
+$V_T \approx \SI{25.85}{\milli\volt}$ a \SI{300}{\kelvin}. De la \cref{eq:diodo} se obtienen:
+\begin{align}
+  V_{oc} &\approx n\,N_s\,V_T \ln\!\left(\frac{I_{ph}}{I_0}\right) \label{eq:voc}\\
+  P &= V \cdot I \label{eq:potencia}
+\end{align}
+
+\subsection{Parámetros característicos}
+La \cref{tab:parametros} resume los parámetros de la curva I--V. El factor de forma mide qué tan
+``cuadrada'' es la curva y refleja las pérdidas en $R_s$ y $R_{sh}$; el desplazamiento del MPP en el
+tiempo es un indicador de degradación.
+
+\begin{table}[H]
+  \centering
+  \caption{Parámetros característicos de un panel fotovoltaico.}
+  \label{tab:parametros}
+  \begin{tabular}{llc}
+    \toprule
+    \textbf{Parámetro} & \textbf{Descripción} & \textbf{Unidad} \\
+    \midrule
+    $V_{oc}$ & Tensión de circuito abierto ($I = 0$)  & \si{\volt} \\
+    $I_{sc}$ & Corriente de cortocircuito ($V = 0$)   & \si{\ampere} \\
+    $V_{mp}$, $I_{mp}$ & Punto de máxima potencia (MPP) & \si{\volt}, \si{\ampere} \\
+    $FF$     & Factor de forma $= \dfrac{V_{mp}I_{mp}}{V_{oc}I_{sc}}$ & --- \\
+    $\eta$   & Eficiencia $= \dfrac{P}{G\,A}$ & \si{\percent} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Efecto de la irradiancia y la temperatura}
+$I_{sc}$ es casi proporcional a la irradiancia $G$, porque la fotocorriente lo es; $V_{oc}$ crece solo
+con el logaritmo de $G$ (\cref{eq:voc}). Con la temperatura ocurre lo contrario: $V_{oc}$ cae alrededor
+de $-0.3\,\%/\si{\degreeCelsius}$ porque $I_0$ crece, mientras $I_{sc}$ sube apenas
+$+0.05\,\%/\si{\degreeCelsius}$ porque la banda prohibida se reduce. El resultado neto es que la
+potencia máxima baja entre 0.35\,\% y 0.5\,\% por cada grado sobre \SI{25}{\degreeCelsius}
+\cite{pveducation-temp}. Los valores de placa se dan en condiciones estándar (STC:
+\SI{1000}{\watt\per\square\meter}, \SI{25}{\degreeCelsius}, AM1.5).
+
+\subsection{Eficiencia, normalización a STC y rendimiento}
+La eficiencia es la fracción de la potencia luminosa que se convierte en eléctrica, con $A$ el área
+del panel:
+\begin{equation}
+  \eta = \frac{P}{G\,A}
+  \label{eq:eficiencia}
+\end{equation}
+Para separar la suciedad o la degradación de los cambios del clima, la potencia medida se lleva a STC
+o, de forma equivalente, se compara con la que el panel limpio debería entregar en las condiciones del
+momento, con $\gamma \approx -0.40\,\%/\si{\degreeCelsius}$:
+\begin{equation}
+  P_{STC} = \frac{P_{med}\,(1000/G)}{1 + \gamma\,(T - 25)}, \qquad
+  P_{esp} = k\,G\,\left[1 + \gamma\,(T - 25)\right]
+  \label{eq:stc}
+\end{equation}
+El cociente entre la potencia medida y la esperada es el rendimiento relativo
+(\emph{performance ratio}):
+\begin{equation}
+  PR = \frac{\sum P_{med}}{\sum P_{esp}}
+  \label{eq:pr}
+\end{equation}
+Un panel limpio tiene $PR \approx 1$; la suciedad lo baja de forma sostenida y una sombra de forma
+brusca. Es la variable de decisión de la alerta de SIMON (\cref{sec:res-alerta}).
+
+\subsection{Mecanismos de degradación y variables monitoreadas}
+La revisión de Diallo \emph{et al.} \cite{diallo2023}, bibliografía del curso, clasifica los modos de
+falla de los módulos y destaca que la suciedad y la temperatura son los factores que más pesan en
+climas cálidos y polvorientos. La \cref{tab:degradacion} conecta cada mecanismo con su efecto en la
+curva I--V y con la firma que deja en las variables que mide SIMON.
+
+\begin{table}[H]
+  \centering
+  \caption{Mecanismos de pérdida, efecto en la curva I--V y firma en las variables de SIMON.}
+  \label{tab:degradacion}
+  \small
+  \begin{tabular}{p{2.3cm}p{3.6cm}p{3.6cm}p{4.4cm}}
+    \toprule
+    \textbf{Mecanismo} & \textbf{Causa física} & \textbf{Efecto en la curva I--V} & \textbf{Firma en SIMON} \\
+    \midrule
+    Temperatura & $I_0$ crece y $E_g$ baja & $V_{oc}$ cae $\approx -0.3\,\%/\si{\degreeCelsius}$; $P_{max}$ $\approx -0.4\,\%/\si{\degreeCelsius}$ & LM35 alto; el modelo descuenta su efecto \\
+    Suciedad & Polvo que atenúa la luz que llega a la celda & $I_{sc}$ y $P_{max}$ bajan en proporción a la transmitancia & $PR$ baja sostenida con luz normal en la LDR \\
+    Sombra parcial & Celdas en serie tapadas; diodo de paso & Curva escalonada; $FF$ y $P_{max}$ caen bruscamente & Caídas rápidas de $I$; $PR$ muy variable \\
+    LID & Complejos boro--oxígeno en Si tipo P & Pérdida temprana de 1 a 3\,\% & $PR$ más bajo tras limpiar (no observable en semanas) \\
+    PID & Fuga por alto voltaje e iones Na$^+$ del vidrio & $R_{sh}$, $FF$ y $V_{oc}$ caen & No aplica a un panel aislado de \SI{6}{\volt} \\
+    Envejecimiento & Encapsulado amarillento, corrosión & 0.5--0.8\,\% por año & Tendencia lenta del $PR$ diario \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Medición de la irradiancia}
+La referencia de laboratorio es el piranómetro, de respuesta espectral plana. Las alternativas de bajo
+costo son la fotorresistencia (LDR), el fotodiodo y la celda de referencia: una celda de silicio en
+cortocircuito cuya $I_{sc}$ se calibra contra $G$. La celda de referencia es el método normalizado en la
+IEC~60904-2 porque comparte la respuesta espectral del panel medido \cite{iec60904}. La LDR, de sulfuro
+de cadmio, responde sobre todo al visible y su resistencia sigue una ley de potencia con la luz
+\cite{guias2026}, por lo que solo da una irradiancia relativa.

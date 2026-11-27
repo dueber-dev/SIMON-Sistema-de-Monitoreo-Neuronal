@@ -1,0 +1,25 @@
+% =====================================================================
+%  RESUMEN — 150–250 palabras, un solo párrafo, sin citas ni figuras.
+% =====================================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Este proyecto responde cómo predecir el momento óptimo de mantenimiento de un panel
+fotovoltaico con un sistema de monitoreo electrónico y un modelo de la eficiencia.
+Se construyó SIMON: un ESP32 mide cada segundo el voltaje y la corriente del panel con un
+INA219, la temperatura con un LM35 y la luz con una fotorresistencia; filtra las señales y las
+envía por HTTPS a una base de datos en la nube, y un dashboard web calcula la eficiencia, el
+rendimiento del panel contra un modelo predictivo y una alerta de mantenimiento con su causa
+probable. En campo se registraron 24\,398 lecturas reales en 7.6 horas, con resolución de
+\SI{4}{\milli\volt} y \SI{0.08}{\milli\ampere}. Con la carga de \SI{29.9}{\ohm} el panel opera
+como fuente de corriente, lejos del punto de máxima potencia, y la fotorresistencia se satura
+desde unos \SI{650}{\watt\per\square\meter}. Se compararon cinco modelos de la potencia
+esperada; con datos reales no usados en el ajuste, la fórmula física obtuvo $R^2 = 0.73$ y
+superó al gradient boosting ($R^2 = 0.64$). La alerta, con un umbral de rendimiento de 0.85,
+detectó 21 de 21 ventanas sucias en datos sintéticos con una falsa alarma, pero con el panel
+limpio real el 38\,\% de los minutos con buena luz quedó bajo el umbral por sombras y nubes. Se
+concluye que el método es viable y que el cuello de botella es la medición de irradiancia, cuya
+mejora se propone con una celda de referencia.
+
+\textbf{Palabras clave:} panel fotovoltaico, unión PN, curva I--V, mantenimiento predictivo, ESP32, INA219.
+\clearpage

@@ -1,0 +1,20 @@
+% =====================================================================
+%  2. OBJETIVOS
+% =====================================================================
+\section{Objetivos}\label{sec:objetivos}
+
+\subsection{Objetivo general}
+Implementar un sistema electrónico que mida en tiempo real el voltaje, la corriente, la
+temperatura y la irradiancia de un panel fotovoltaico, y que alimente un modelo de la potencia
+esperada capaz de emitir alertas de mantenimiento preventivo diferenciadas por causa.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+  \item Caracterizar el panel a partir de su curva I--V ($I_{sc}$, $V_{oc}$, MPP y factor de forma) y del
+        efecto de la irradiancia, la temperatura y la orientación.
+  \item Diseñar y fabricar el circuito de adquisición, con sensores justificados por sus hojas de datos.
+  \item Registrar las mediciones en campo y validarlas, cuantificando su resolución, ruido e incertidumbre.
+  \item Entrenar y comparar al menos dos modelos de la potencia esperada, validados con datos no usados en el ajuste.
+  \item Definir un umbral crítico y una alerta de mantenimiento que distinga suciedad, sombra y temperatura,
+        con la acción recomendada.
+\end{enumerate}

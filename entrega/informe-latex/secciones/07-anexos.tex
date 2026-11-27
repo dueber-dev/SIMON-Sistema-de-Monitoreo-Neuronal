@@ -1,0 +1,110 @@
+% =====================================================================
+%  ANEXOS
+% =====================================================================
+\section{Código fuente clave}\label{anx:codigo}
+
+El código completo está en el repositorio del proyecto \cite{repo-simon}. El análisis de este informe se reproduce con
+\texttt{python tools/analisis\_final.py}.
+
+\begin{lstlisting}[language=C++, caption={Promedio recortado del firmware del ESP32 (lectura del LM35 y la LDR).}]
+const int MUESTRAS = 32;   // lecturas del ADC por cada dato
+const int DESCARTE = 8;    // se tiran las 8 mas bajas y las 8 mas altas
+
+// Ordena las muestras y promedia solo las del centro:
+// un pico aislado (los "180 C") no mueve el resultado.
+float leerADC(int pin, bool enMilivolts) {
+  int m[MUESTRAS];
+  for (int i = 0; i < MUESTRAS; i++) {
+    m[i] = enMilivolts ? analogReadMilliVolts(pin) : analogRead(pin);
+    delayMicroseconds(200);
+  }
+  for (int i = 1; i < MUESTRAS; i++) {          // insercion
+    int v = m[i], j = i - 1;
+    while (j >= 0 && m[j] > v) { m[j + 1] = m[j]; j--; }
+    m[j + 1] = v;
+  }
+  long suma = 0;
+  for (int i = DESCARTE; i < MUESTRAS - DESCARTE; i++) suma += m[i];
+  return suma / (float)(MUESTRAS - 2 * DESCARTE);
+}
+
+float temp_C  = leerADC(pinTemp, true) / 10.0;           // LM35: 10 mV por grado
+float luz_pct = leerADC(pinLDR, false) / 4095.0 * 100.0; // LDR: % del ADC
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption={Referencia física del modelo predictivo.}]
+class Fisico:
+    """P = k*G*(1 + g*(T - 25)), con G estimada desde la LDR.
+    Es lineal en [G, G*(T - 25)]: k y k*g salen por minimos cuadrados."""
+    def _A(self, X):
+        g = g_desde_ldr(X['Luz_Pct'].values)
+        return np.c_[g, g * (X['Temperatura_C'].values - 25)]
+
+    def fit(self, X, y):
+        (self.k, kg), *_ = np.linalg.lstsq(self._A(X), y, rcond=None)
+        self.g = kg / self.k
+        return self
+\end{lstlisting}
+
+\begin{lstlisting}[language=Java, caption={Causa probable de la alerta en el dashboard (JavaScript).}]
+export const UMBRAL_PR = 0.85;
+export function causaProbable(r, tMax) {
+  if (r.pr >= UMBRAL_PR) return { estado: 'ok', accion: 'No intervenir' };
+  // el modelo ya descuenta la temperatura: si esta caliente es agravante
+  const calor = r.tMedia > tMax ? ' (ademas el panel esta caliente)' : '';
+  if (r.variabilidad > 0.15)
+    return { estado: 'sombra', accion: 'Revisar si algo tapa el panel' + calor };
+  return { estado: 'sucio', accion: 'Limpiar con agua y pano suave' + calor };
+}
+\end{lstlisting}
+
+\section{Montaje}\label{anx:montaje}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{pcb_guia_montaje}
+  \caption{Guía de montaje de la PCB con la ubicación de cada componente.}
+  \label{fig:guia}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{cad_caja}\caption{Caja de la PCB en SolidWorks.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{prototipo_1}\caption{Prototipo ensamblado.}
+  \end{subfigure}
+  \caption{Caja de la PCB y prototipo.}
+  \label{fig:montaje}
+\end{figure}
+
+\section{Datos de la Práctica 3 y tablas pendientes de verificar}\label{anx:pendientes}
+
+La \cref{tab:lab3} reproduce las mediciones del día 2 de la Práctica de laboratorio 3 (28 de septiembre, carga de
+\SI{100}{\ohm}, multímetro). La segunda tabla ``Tester vs Dashboard'' del Drive del equipo contiene estos mismos pares de
+$V$ e $I$ con horas de 10:00 a 10:30, por lo que no corresponde a una validación del dashboard.
+
+\begin{table}[H]
+  \centering
+  \caption{Práctica 3, día 2: potencia contra inclinación (orientación sur, carga de \SI{100}{\ohm}).}
+  \label{tab:lab3}
+  \small
+  \begin{tabular}{ccccc}
+    \toprule
+    $\beta$ (\si{\degree}) & $V$ (\si{\volt}) & $I$ (\si{\milli\ampere}) & $P$ (\si{\milli\watt}) & $V/I$ (\si{\ohm}) \\
+    \midrule
+    0  & 4.20 & 45.0 & 189.0 & 93 \\
+    15 & 4.80 & 59.0 & 283.2 & 81 \\
+    30 & 5.60 & 70.0 & 392.0 & 80 \\
+    45 & 5.40 & 61.2 & 330.5 & 88 \\
+    60 & 5.36 & 50.0 & 268.0 & 107 \\
+    75 & 5.60 & 51.0 & 285.6 & 110 \\
+    90 & 4.80 & 45.0 & 216.0 & 107 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\faltante{La primera tabla ``Tester vs Dashboard'' del Drive (carga de 30~$\Omega$) tiene la corriente del dashboard exactamente
+0.978 veces la del multímetro en las siete filas. Si son lecturas reales, documentar cómo se tomaron; si no, repetir la
+validación (\cref{tab:validacion}).}

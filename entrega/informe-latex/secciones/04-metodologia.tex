@@ -1,0 +1,309 @@
+% =====================================================================
+%  4. METODOLOGÍA Y DISEÑO
+% =====================================================================
+\section{Metodología y diseño}\label{sec:metodologia}
+
+\subsection{Diagrama de bloques}
+La \cref{fig:bloques} muestra la arquitectura de SIMON. Dos microcontroladores trabajan en paralelo y
+sin cables entre sí: un ESP32 mide y transmite las variables eléctricas y ambientales, y una ESP32-CAM
+fotografía el panel. Ambos escriben en una API en la nube, que es la única con acceso a la base de
+datos; el dashboard solo lee.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      bloque/.style={draw=inst-azul, very thick, rounded corners,
+                     minimum width=2.5cm, minimum height=1.15cm, align=center, font=\small},
+      flecha/.style={-{Stealth[length=3mm]}, thick}]
+    \node[bloque] (panel) {Panel \SI{6}{\volt}\\ INA219, LM35, LDR};
+    \node[bloque, right=0.7cm of panel] (mcu) {ESP32\\ \SI{1}{\hertz}, filtro};
+    \node[bloque, right=0.7cm of mcu] (api) {API\\ Cloudflare Worker};
+    \node[bloque, right=0.7cm of api] (db) {Base D1\\ (SQLite)};
+    \node[bloque, below=1.0cm of mcu, draw=inst-naranja] (cam) {ESP32-CAM\\ foto JPEG};
+    \node[bloque, below=1.0cm of db, draw=inst-morado] (dash) {Dashboard web\\ $\eta$, $PR$, alerta};
+    \node[bloque, below=1.0cm of api, draw=inst-verde] (ml) {Modelo\\ predictivo};
+    \draw[flecha] (panel) -- node[above, font=\scriptsize]{I$^2$C/ADC} (mcu);
+    \draw[flecha] (mcu) -- node[above, font=\scriptsize]{HTTPS} (api);
+    \draw[flecha] (api) -- (db);
+    \draw[flecha] (cam) -- (api);
+    \draw[flecha] (db) -- (dash);
+    \draw[flecha] (ml) -- (dash);
+  \end{tikzpicture}
+  \caption{Diagrama de bloques del sistema SIMON.}
+  \label{fig:bloques}
+\end{figure}
+
+\subsection{Materiales y componentes}
+La \cref{tab:materiales} lista los componentes y su costo, tomado del presupuesto del segundo avance.
+
+\begin{table}[H]
+  \centering
+  \caption{Lista de materiales y costo.}
+  \label{tab:materiales}
+  \small
+  \begin{tabular}{llcr}
+    \toprule
+    \textbf{Componente} & \textbf{Función} & \textbf{Cant.} & \textbf{Costo (USD)} \\
+    \midrule
+    ESP32 DevKit V1 (30 pines), U1 & Microcontrolador, Wi-Fi, ADC de 12 bits, I$^2$C & 1 & 14.00 \\
+    Módulo INA219, U2 & Voltaje de bus y corriente de lado alto & 1 & 7.50 \\
+    LM35 (TO-92), U3 & Temperatura, \SI{10}{\milli\volt\per\degreeCelsius} & 1 & 1.50 \\
+    Fotorresistencia GL5528 & Luz relativa (divisor con R4) & 1 & 0.50 \\
+    R4, \SI{10}{\kilo\ohm} & Resistor del divisor de la LDR & 1 & 0.10 \\
+    R1--R3, \SI{10}{\ohm}, \SI{1}{\watt} & Carga de \SI{30}{\ohm} en serie & 3 & 0.30 \\
+    C1, \SI{100}{\micro\farad} & Desacoplo de VIN del ESP32 & 1 & 0.40 \\
+    Panel solar \SI{6}{\volt}, $\approx\SI{1}{\watt}$, \SI{110}{\centi\meter\squared} & Dispositivo bajo estudio & 1 & 5.00 \\
+    Power bank Xiaomi \SI{10000}{\milli\ampere\hour} & Alimentación en campo & 1 & 16.00 \\
+    ESP32-CAM (sensor OV3660) & Fotografía del panel & 1 & 14.00 \\
+    Adaptador de programación & Carga del firmware de la cámara & 1 & 4.00 \\
+    Placa de cobre, cables, PLA/PETG & PCB y estructura & --- & 5.00 \\
+    \midrule
+    \textbf{Total} & & & \textbf{68.30} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Circuito de adquisición}\label{sec:circuito}
+La \cref{fig:esquematico} muestra el esquemático. El INA219 mide la corriente en el lado alto con su
+resistor de derivación de \SI{0.1}{\ohm} entre VIN+ y VIN$-$, y el voltaje de bus en VIN$-$ respecto a
+GND. El negativo del panel va a la tierra común; sin esa referencia el panel marcaba voltaje sin
+corriente. El LM35 y la LDR usan GPIO33 y GPIO32 porque pertenecen al ADC1: el ADC2 del ESP32 no se
+puede leer mientras el Wi-Fi está activo \cite{espressif-adc}.
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[scale=0.88, transform shape, font=\small]
+    % --- potencia: panel, derivación del INA219 y carga
+    \draw (0,0) to[pvsource, l=Panel, invert] (0,4) -- (1.4,4)
+          to[R, l=$R_{sh}$, a=\SI{0.1}{\ohm}, *-*] (3.6,4) -- (4.4,4)
+          to[R, l_=R1, a^=\SI{10}{\ohm}] (4.4,2.8)
+          to[R, l_=R2, a^=\SI{10}{\ohm}] (4.4,1.6)
+          to[R, l_=R3, a^=\SI{10}{\ohm}] (4.4,0.4) -- (4.4,0);
+    \draw (0,0) -- (4.4,0);
+    \draw (2.2,0) node[ground]{};
+    \node[above] at (1.4,4.15) {\scriptsize VIN+};
+    \node[above] at (3.6,4.15) {\scriptsize VIN$-$};
+    % --- módulo INA219
+    \draw[dashed, inst-azul] (1.0,3.5) rectangle (4.0,6.3);
+    \draw (1.3,4.9) rectangle (3.7,6.1);
+    \node at (2.5,5.5) {INA219 (U2)};
+    \node[inst-azul, below] at (2.5,3.5) {\scriptsize módulo INA219};
+    % --- ESP32
+    \draw[thick] (9,0.4) rectangle (11.6,6.6);
+    \node[align=center] at (10.3,3.5) {ESP32\\ DevKit\\ (U1)};
+    \foreach \y/\t in {6.2/3V3, 5.8/GPIO21 SDA, 5.4/GPIO22 SCL, 4.0/GPIO33, 2.4/GPIO32, 1.4/VIN (\SI{5}{\volt}), 0.8/GND}
+      \node[right, font=\scriptsize] at (9,\y) {\t};
+    % --- I2C
+    \draw (3.7,5.8) -- (9,5.8);
+    \draw (3.7,5.4) -- (9,5.4);
+    \node[above, font=\scriptsize] at (6.2,5.8) {SDA};
+    \node[above, font=\scriptsize] at (6.2,5.4) {SCL};
+    \draw (9,6.2) -- (8.6,6.2) node[left, font=\scriptsize]{3V3 a U2, U3 y LDR};
+    % --- LM35
+    \draw (7.0,3.6) rectangle (8.0,4.4);
+    \node at (7.5,4.0) {\scriptsize LM35};
+    \node[left, font=\scriptsize] at (7.0,4.0) {U3};
+    \draw (8.0,4.0) -- (9,4.0);
+    \draw (7.5,4.4) -- (7.5,4.75) node[vcc]{\scriptsize 3V3};
+    \draw (7.5,3.6) -- (7.5,3.2) node[ground]{};
+    % --- LDR + R4
+    \draw (6.0,3.4) node[vcc]{\scriptsize 3V3} to[phR, l_=LDR] (6.0,2.4)
+          to[R, l_=R4, a^=\SI{10}{\kilo\ohm}, *-] (6.0,1.0) node[ground]{};
+    \draw (6.0,2.4) -- (9,2.4);
+    % --- C1 en VIN
+    \draw (9,1.4) -- (8.2,1.4) to[eC, l_=C1, a^=\SI{100}{\micro\farad}] (8.2,0.3) node[ground]{};
+    \draw (9,0.8) -- (8.7,0.8) -- (8.7,0.3) node[ground]{};
+  \end{circuitikz}
+  \caption{Esquemático del circuito de adquisición (simbología americana). La alimentación de
+           \SI{3.3}{\volt} sale del regulador del ESP32.}
+  \label{fig:esquematico}
+\end{figure}
+
+\faltante{Agregar el esquemático exportado de Fusion en hoja membretada (título, autores, fecha,
+revisión, hoja 1/1) y las capturas de los reportes ERC y DRC sin errores, que exigen los lineamientos
+L-04 y L-08 del curso (\cref{tab:lineamientos}).}
+
+\subsection{Selección de sensores y acondicionamiento de señal}\label{sec:acond}
+
+\textbf{INA219.} Se configuró con \texttt{setCalibration\_32V\_1A()}: bus de hasta \SI{32}{\volt} y
+ganancia de $\pm\SI{320}{\milli\volt}$ sobre el resistor de derivación. El voltaje de bus tiene pasos
+de \SI{4}{\milli\volt} y la corriente de
+\begin{equation}
+  \Delta I = \frac{\SI{10}{\micro\volt}}{\SI{0.1}{\ohm}} = \SI{0.1}{\milli\ampere}
+  \label{eq:ina}
+\end{equation}
+con un error máximo de ganancia de $\pm 0.5\,\%$ \cite{ti-ina219}. La potencia se calcula en el firmware
+como $V \times I$ porque el registro de potencia del sensor tiene pasos de \SI{0.8}{\milli\watt}. La caída
+en el resistor de derivación con \SI{150}{\milli\ampere} es \SI{15}{\milli\volt}, despreciable frente a los
+$\approx\SI{3}{\volt}$ del punto de operación. Se prefirió sobre un divisor resistivo con el ADC del ESP32
+(no mide corriente y su ADC tiene una no linealidad de $\pm 12$ LSB \cite{espressif-adc}) y sobre el ACS712
+de efecto Hall (paso de $\approx\SI{4.4}{\milli\ampere}$ con el ADC y sensible a campos magnéticos).
+
+\textbf{LM35.} Se lee con atenuación de \SI{6}{\deci\bel} (rango $\approx$ 150--\SI{1750}{\milli\volt}) y
+\texttt{analogReadMilliVolts()}, que aplica la calibración de fábrica del ADC. Con sensibilidad de
+\SI{10}{\milli\volt\per\degreeCelsius} y exactitud de $\pm\SI{0.5}{\degreeCelsius}$ a
+\SI{25}{\degreeCelsius} \cite{ti-lm35}, la resolución teórica con 12 bits es
+\begin{equation}
+  \Delta T = \frac{\SI{1750}{\milli\volt}/4095}{\SI{10}{\milli\volt\per\degreeCelsius}} \approx \SI{0.043}{\degreeCelsius}
+  \label{eq:lm35}
+\end{equation}
+El dato se transmite redondeado a \SI{0.1}{\degreeCelsius}. El sensor se montó en el marco del panel,
+conectado con cables, para medir junto a la celda. Según el esquemático se alimenta con
+\SI{3.3}{\volt}, por debajo del mínimo de \SI{4}{\volt} de su hoja de datos \cite{ti-lm35}: funciona,
+pero fuera de especificación.
+\asumido{confirmar si en la PCB final el LM35 quedó en 3V3 o en VIN (5~V).}
+
+\textbf{LDR.} Con R4 $=\SI{10}{\kilo\ohm}$, el voltaje del divisor y el porcentaje que reporta el firmware son
+\begin{equation}
+  V_{LDR} = \SI{3.3}{\volt}\,\frac{R_4}{R_4 + R_{LDR}}, \qquad
+  \text{luz}\,(\%) = \frac{\text{ADC}}{4095}\cdot 100
+  \label{eq:ldr}
+\end{equation}
+Como $R_{LDR}$ sigue una ley de potencia con la iluminación, el porcentaje no es proporcional a la
+irradiancia, y a pleno sol $V_{LDR}$ se acerca a \SI{3.3}{\volt}, donde el ADC deja de ser lineal. Por eso
+la LDR se calibra contra la corriente del panel (\cref{sec:res-irradiancia}).
+
+\textbf{Carga.} En el peor caso (\SI{6}{\volt} sobre \SI{30}{\ohm}) circulan \SI{0.2}{\ampere} y cada
+resistor disipa
+\begin{equation}
+  P_R = (\SI{0.2}{\ampere})^2 \cdot \SI{10}{\ohm} = \SI{0.4}{\watt}
+  \label{eq:carga}
+\end{equation}
+Con la corriente máxima registrada (\SI{136.8}{\milli\ampere}) son \SI{0.19}{\watt}; por eso se usan
+resistores de \SI{1}{\watt}.
+
+\subsection{Firmware del ESP32}
+El firmware (C++ con Arduino, \cref{anx:codigo}) solo mide, filtra y transmite; los cálculos físicos
+se hacen en el dashboard para corregir una calibración sin reprogramar la placa. Cada segundo:
+\begin{enumerate}
+  \item Lee voltaje y corriente del INA219 y calcula $P = VI$. Si la lectura I$^2$C falla, descarta la
+        muestra: la librería devuelve 0 y se confundiría con oscuridad.
+  \item Aplica una zona muerta de $\pm\SI{0.1}{\milli\ampere}$; una corriente negativa se reporta como
+        VIN+ y VIN$-$ invertidos.
+  \item Lee el LM35 y la LDR con un promedio recortado: toma 32 muestras, las ordena, descarta las 8 más
+        bajas y las 8 más altas y promedia las 16 centrales. Esto eliminó picos espurios de
+        $\approx\SI{180}{\degreeCelsius}$ sin el retraso de un filtro largo.
+  \item Encola la lectura y envía un lote por HTTPS cada 5 lecturas, con un token en el encabezado. La
+        cola guarda hasta \SI{60}{\second} si se cae la red, y el ESP32 se reinicia si pasa
+        \SI{5}{\minute} sin enviar.
+\end{enumerate}
+
+\subsection{Nube, dashboard y cámara}
+Un Cloudflare Worker atiende las rutas de la API: recibe los lotes del ESP32 y las fotos de la cámara,
+sirve las sesiones y su exportación a CSV, y ejecuta el modelo exportado a JSON para predecir la potencia
+esperada \cite{cloudflare}. Los datos se guardan en Cloudflare D1 (SQLite), con una fila por sesión y una
+por lectura; como el ESP32 no tiene reloj, la API asigna la marca de tiempo con la hora de llegada de cada
+lote. El dashboard (HTML, CSS y JavaScript) consulta la API cada \SI{3}{\second} y tiene cinco vistas: En
+vivo, Análisis, Sesiones, Predicción y Configuración. La ESP32-CAM (sensor OV3660, JPEG de
+$640\times480$) sube una foto cada \SI{3.5}{\minute}; si no hay Wi-Fi crea su propia red.
+
+\subsection{PCB y lineamientos del curso}
+El circuito pasó de la protoboard a una PCB de una cara de $88\times\SI{50}{\milli\meter}$ con componentes
+de inserción (\cref{fig:pcb}). El diseño se generó por código (un script produce el archivo
+\texttt{SIMON.brd} para Fusion y otro verifica conectividad y separaciones) y se fabricó por planchado y
+cloruro férrico.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{pcb_cobre}\caption{Capa de cobre.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{pcb_fabricada}\caption{PCB fabricada.}
+  \end{subfigure}
+  \caption{PCB de una cara de SIMON ($88\times\SI{50}{\milli\meter}$).}
+  \label{fig:pcb}
+\end{figure}
+
+La \cref{tab:lineamientos} contrasta la placa con los lineamientos obligatorios del curso
+\cite{lineamientos2026,ipc2221}. Las pistas son de 2.6 a 4 veces más anchas que el mínimo porque una
+placa planchada pierde borde en el ataque químico; el aislamiento del relleno de GND
+(\SI{0.8}{\milli\meter} = 31~mil) quedó por debajo de los 40~mil sugeridos para dejar menos cobre que atacar.
+
+\begin{table}[H]
+  \centering
+  \caption{Cumplimiento de los lineamientos L-01 a L-08 (1~mil = \SI{0.0254}{\milli\meter}).}
+  \label{tab:lineamientos}
+  \small
+  \begin{tabular}{lp{3.2cm}p{6.6cm}l}
+    \toprule
+    \textbf{Código} & \textbf{Lineamiento} & \textbf{SIMON} & \textbf{Estado} \\
+    \midrule
+    L-01 & Simbología americana & \cref{fig:esquematico} en ANSI; falta el esquemático de Fusion & Parcial \\
+    L-02 & Orden y legibilidad & Flujo de izquierda a derecha, potencial arriba y tierra abajo & Cumple \\
+    L-03 & Designadores ASME Y14.44 & U1--U3, R1--R4, C1, J1; la fotorresistencia se rotuló ``LDR'' & Parcial \\
+    L-04 & Esquemático membretado & Sin hoja membretada & \FT \\
+    L-05 & Pista de señal $\geq$ 10~mil & \SI{1.0}{\milli\meter} = 39~mil & Cumple \\
+    L-06 & Pista de alimentación $\geq$ 15~mil & 3V3 a 47~mil; potencia y GND a 59~mil & Cumple \\
+    L-07 & Diseño en mil & El archivo se generó en mm (rejilla de \SI{1.27}{\milli\meter} = 50~mil) & No cumple \\
+    L-08 & ERC y DRC sin errores & Verificación propia: separación mínima 29~mil; falta el DRC de Fusion & Parcial \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Estructura mecánica}
+La estructura se diseñó en SolidWorks con piezas generadas por scripts y se imprimió en 3D
+(\cref{fig:mecanica}): caja de la PCB, base giratoria para orientar el panel en azimut y módulo con
+transportador para fijar la inclinación (\SI{50}{\degree} en las pruebas). La LDR y el LM35 van en el marco
+del panel, en el mismo plano que la celda.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{cad_modulo}\caption{Modelo en SolidWorks.}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{prototipo_2}\caption{Prototipo impreso.}
+  \end{subfigure}
+  \caption{Módulo del panel con transportador de inclinación y caja de la PCB.}
+  \label{fig:mecanica}
+\end{figure}
+
+\faltante{Foto actual del prototipo instalado al aire libre, con la ESP32-CAM montada, y una foto tomada por la cámara.}
+
+\subsection{Procedimientos de medición}\label{sec:procedimientos}
+
+\textbf{Registro de campo.} Panel limpio, orientado al sur y a \SI{50}{\degree}, al aire libre; el ESP32 transmite
+a la nube y cada sesión se identifica con la clave aleatoria de su arranque. Se usan solo las sesiones medidas
+por el ESP32 a $\approx\SI{1}{\hertz}$ con el panel conectado (\cref{tab:sesiones}).
+
+\textbf{Orientación e inclinación.} En la Práctica de laboratorio 3 \cite{guias2026} se midieron con multímetro
+$V$ e $I$ sobre una carga de \SI{100}{\ohm} para inclinaciones de 0 a \SI{90}{\degree} y ocho orientaciones,
+en dos días.
+
+\textbf{Curva I--V.} Con el panel desconectado de la PCB: medir $V_{oc}$ e $I_{sc}$ con el multímetro y luego $V$ e
+$I$ con resistores de 1 a \SI{470}{\ohm} (15 a 20 puntos), en dos condiciones de luz o temperatura.
+
+\textbf{Validación.} Cada variable se compara con un instrumento de referencia en el mismo nodo y el mismo
+segundo, con al menos 10 pares en distintos niveles de luz:
+\begin{equation}
+  \text{Error}\,(\%) = \frac{x_{SIMON} - x_{ref}}{x_{ref}}\cdot 100
+  \label{eq:error}
+\end{equation}
+
+\subsection{Procesamiento de datos y modelos}\label{sec:met-modelo}
+El modelo predice la potencia que el panel \emph{limpio} debería entregar a partir de lo que miden los sensores:
+luz de la LDR, temperatura del LM35, hora del día (seno y coseno) y ángulo. No se usa como entrada la
+irradiancia estimada con la corriente del panel, porque sale de la misma corriente que se quiere predecir. La
+preparación de los datos fue:
+\begin{itemize}
+  \item Se excluyen las sesiones bajo techo, de noche o de prueba de conexión (corriente máxima menor a
+        \SI{20}{\milli\ampere}).
+  \item Las lecturas de \SI{1}{\hertz} se promedian por minuto y se descartan los minutos con menos de 30
+        lecturas (reinicios o cortes de red). Las lecturas inválidas ya se descartan en el firmware y los picos
+        del ADC los quita el promedio recortado, por lo que no se aplicó otro filtro de atípicos.
+  \item El error porcentual (MAPE) se calcula solo con potencias mayores a \SI{50}{\milli\watt}, porque con poca
+        luz diverge.
+\end{itemize}
+Con 415 minutos reales de un panel siempre limpio no se puede entrenar un modelo ni probar un detector de
+suciedad. Por eso se construyó un generador físico calibrado con la sesión real más larga: posición del sol y
+cielo despejado para San Salvador, irradiancia en el plano inclinado, nubes, modelo de un diodo, la curva medida
+de la LDR, el calentamiento del panel y el ruido de cada sensor. Genera 48 sesiones con distintos climas y
+estados del panel (limpio, polvo ligero, polvo fuerte y sombra); el polvo atenúa solo la luz del panel, no la de
+la LDR. Los datos sintéticos se usan solo para entrenar y para probar el detector, nunca como mediciones.
+
+Se compararon cinco modelos \cite{sklearn}: la fórmula física de la \cref{eq:stc} con $k$ y $\gamma$ ajustados
+por mínimos cuadrados, una regresión polinomial en $G$, $G^2$ y $T$, gradient boosting, una red neuronal MLP de
+dos capas y un híbrido (fórmula física más gradient boosting sobre el residuo). Cada uno se evaluó de dos formas:
+entrenado con las sesiones sintéticas limpias y probado en los datos reales, y entrenado solo con datos reales
+dejando un día completo fuera (LODO), de modo que nunca se prueba con minutos vecinos a los de entrenamiento.

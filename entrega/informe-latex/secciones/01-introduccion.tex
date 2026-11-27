@@ -1,0 +1,43 @@
+% =====================================================================
+%  1. INTRODUCCIÓN
+% =====================================================================
+\section{Introducción}\label{sec:introduccion}
+
+\subsection{Contexto}
+Los sistemas fotovoltaicos se han convertido en una fuente de energía clave para hogares,
+comercios e industrias de El Salvador. Una celda solar es un dispositivo semiconductor basado en
+la unión PN \cite{neamen2012}, y su eficiencia no es constante: depende de la irradiancia, de la
+temperatura de operación y del estado de su superficie. La acumulación de suciedad, el sombreado
+parcial y el calentamiento reducen la potencia entregada sin que el usuario lo note a simple vista,
+y los mecanismos propios de la unión PN y del encapsulado (degradación inducida por luz, por
+potencial y envejecimiento) restan entre 0.5\,\% y 0.8\,\% de potencia por año
+\cite{jordan2013,diallo2023}.
+
+\subsection{Planteamiento del problema}
+En la práctica el mantenimiento se hace por calendario o cuando la pérdida de producción ya es
+evidente, lo que produce energía desperdiciada o limpiezas innecesarias. El proyecto responde la
+pregunta retadora: \emph{¿cómo podemos predecir el momento óptimo de mantenimiento de un panel
+solar mediante un sistema de monitoreo electrónico y un modelo matemático de degradación de
+eficiencia?}
+
+\subsection{Justificación}
+Distinguir a tiempo si un panel rinde menos por la suciedad, por una sombra o por la temperatura
+permite limpiar solo cuando conviene. La misma pregunta aparece en la Guía de Laboratorio N.º~1
+del curso \cite{guias2026}: diferenciar un día nublado de un panel sucio. Una solución de bajo costo
+(64~USD en componentes, \cref{tab:materiales}) es accesible para instalaciones pequeñas.
+
+\subsection{Alcances y limitaciones}
+\begin{itemize}
+  \item \textbf{Alcance:} medición en tiempo real de voltaje, corriente, temperatura e irradiancia de
+        un panel de \SI{6}{\volt} y $\approx\SI{1}{\watt}$; transmisión a la nube; dashboard con
+        eficiencia, rendimiento contra un modelo y alerta con causa probable y acción recomendada;
+        cámara para fotografiar el panel.
+  \item \textbf{Limitación:} el panel opera con una carga fija de \SI{30}{\ohm}, que no permite trazar
+        la curva I--V en línea; la fotorresistencia se satura a pleno sol; los datos reales cubren
+        cuatro días con el panel limpio, por lo que la suciedad solo se probó con datos sintéticos.
+\end{itemize}
+
+\subsection{Organización del documento}
+En la \cref{sec:marco} se presentan los fundamentos teóricos; en la \cref{sec:metodologia}, el
+diseño del sistema y los procedimientos; en la \cref{sec:resultados}, los resultados de
+caracterización, de campo y del modelo, y en la \cref{sec:conclusiones}, las conclusiones.
