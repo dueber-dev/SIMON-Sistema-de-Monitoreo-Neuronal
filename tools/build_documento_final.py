@@ -209,7 +209,7 @@ P(f'Se compararon cinco modelos de la potencia esperada del panel limpio. Probad
 H1('1. Introducción')
 P('La eficiencia de un panel fotovoltaico no es constante: depende de la irradiancia, de la temperatura de la celda y del estado de su superficie. '
   'El polvo, las sombras parciales y el calentamiento reducen la potencia entregada sin que el usuario lo note a simple vista, y los mecanismos internos del '
-  'semiconductor (degradación inducida por luz y por potencial, envejecimiento) restan además entre 0,5 % y 0,8 % por año [9]. En la práctica, el mantenimiento se '
+  'semiconductor (degradación inducida por luz y por potencial, envejecimiento) restan además entre 0,5 % y 0,8 % por año [9], [13]. En la práctica, el mantenimiento se '
   'hace por calendario o cuando la caída ya es evidente, lo que produce pérdidas de energía o limpiezas innecesarias.')
 P('El proyecto responde a la pregunta retadora: **¿cómo podemos predecir el momento óptimo de mantenimiento de un panel solar mediante un sistema de monitoreo electrónico '
   'y un modelo matemático de degradación de eficiencia?**')
@@ -265,7 +265,8 @@ TABLA('Mecanismos de pérdida, su efecto en la curva I-V y cómo los ve SIMON.',
        ['PID', 'Fuga por alto voltaje e iones Na+ del vidrio', 'Rsh baja, FF y Voc caen, sobre todo con poca luz', 'No aplica a un panel aislado de 6 V; se menciona por completitud'],
        ['Envejecimiento', 'Encapsulado amarillento, corrosión de contactos', '0,5–0,8 %/año en Pmax [9]', 'Tendencia lenta de PR diario (sección 8.7)']],
       [2.6, 4.2, 4.2, 4.6])
-P('[FALTANTE: si en clase se usó un libro de texto o artículo específico para LID/PID, agregarlo a las referencias]')
+P('La clasificación de mecanismos, sus métodos de caracterización (curva I-V, inspección visual, electroluminiscencia) y los modelos de degradación siguen la revisión de Diallo et al. [13], '
+  'la bibliografía del curso. Esa revisión destaca que la suciedad y la temperatura son los factores que más pesan en climas cálidos y polvorientos, lo que justifica que SIMON se concentre en ellos.')
 
 # ================================================================= 4. CARACTERIZACIÓN
 H1('4. Caracterización del panel')
@@ -284,6 +285,7 @@ TABLA('Especificaciones del panel bajo estudio.',
 H2('4.2 Curva I-V')
 P('La carga fija de 30 Ω solo muestra un punto de la curva, por eso la curva completa se traza con el panel desconectado de la PCB, midiendo Voc y Isc con el '
   'multímetro y luego V e I con resistencias de 1 a 470 Ω (15 a 20 puntos), en al menos dos condiciones de luz o temperatura (protocolo del avance 3, sección 11.1).')
+P('[FALTANTE: los datos del reporte de la Guía de Laboratorio N.º 1 [16]: Tabla A (LM35 contra termómetro, recta y R²), Tabla B (LDR contra distancia), Tabla C (Voc, Isc) y Tabla D (pérdida de Isc con sombra y caída de Voc con calor). Cubren la calibración de temperatura y el efecto térmico experimental]')
 P('[FALTANTE: el barrido I-V con resistencias no está en el repositorio. Si lo hicieron, pasar los puntos (V, I, hora, T del panel) a la Tabla 3; si no, hacerlo el 27 por la mañana: con 12 resistencias toma 15 minutos por condición]')
 P(f'Mientras tanto, la Figura 1 muestra la curva del modelo de un diodo ajustada a los valores medidos en la Guía N.º 1 (Voc = 6,47 V, Isc = 151 mA), '
   '[ASUMIDO: con n = 1,3, 12 celdas en serie, Rs = 1,2 Ω y Rsh = 400 Ω, valores típicos para un minipanel; no ajustados a un barrido real], '
@@ -353,7 +355,7 @@ TABLA('Redes de la PCB (verificadas con pcb/verificar.py).',
 P('El LM35 y la LDR usan GPIO33 y GPIO32 porque pertenecen al ADC1; el ADC2 del ESP32 no se puede leer mientras el Wi-Fi está activo [2].')
 H2('5.3 Justificación de los sensores y acondicionamiento')
 P('**INA219.** Se configuró con setCalibration_32V_1A(): bus de hasta 32 V y shunt de 0,1 Ω con ganancia de ±320 mV. El voltaje de bus tiene pasos de 4 mV y la corriente '
-  'de 10 µV / 0,1 Ω = 0,1 mA [4]; en los datos se observaron pasos de 4 mV y 0,08 mA (Tabla 8). La potencia se calcula en el firmware como V × I porque el registro de '
+  'de 10 µV / 0,1 Ω = 0,1 mA [4]; en los datos se observaron pasos de 4 mV y 0,08 mA (Tabla 9). La potencia se calcula en el firmware como V × I porque el registro de '
   'potencia del sensor tiene pasos de 0,8 mW. La caída en el shunt con 150 mA es 15 mV, despreciable frente a los ≈3 V del punto de operación. Error máximo de ganancia: ±0,5 % [4].')
 P('**LM35.** Con atenuación de 6 dB (rango ≈150–1750 mV) y analogReadMilliVolts(), que aplica la calibración de fábrica del ADC. Sensibilidad 10 mV/°C, exactitud ±0,5 °C a 25 °C [3]. '
   'Con 12 bits sobre ≈1,75 V, la resolución teórica es:')
@@ -371,13 +373,33 @@ P('El circuito pasó de la protoboard a una PCB de una cara de 88 × 50 mm con c
   'y pcb/verificar.py comprueba conectividad y separaciones) y se fabricó por planchado y cloruro férrico en los laboratorios Kite y Spark.')
 FIGURA([MEDIA / 'image1.png', MEDIA / 'image3.jpg'], 'Capa de cobre generada desde SIMON.brd (izquierda) y PCB fabricada (derecha).')
 FIGURA(MEDIA / 'image2.png', 'Guía de montaje de la PCB con la ubicación de cada componente.', 14)
-H2('5.5 Estructura mecánica')
+H2('5.5 Cumplimiento de los lineamientos de PCB del curso')
+P('El curso fija ocho lineamientos obligatorios para esquemáticos y PCBs, basados en ANSI/IEEE 315, ASME Y14.44 e IPC-2221 [14], [15]. La Tabla 7 resume el estado de la placa de SIMON. '
+  'Las dimensiones se convierten con 1 mil = 0,0254 mm.')
+TABLA('Cumplimiento de los lineamientos L-01 a L-08.',
+      ['Código', 'Lineamiento', 'Criterio', 'SIMON', 'Estado'],
+      [['L-01', 'Simbología americana', 'ANSI/IEEE 315', 'El esquemático no está en el repositorio', '[FALTANTE]'],
+       ['L-02', 'Orden y legibilidad', 'Izquierda a derecha, sin cruces', 'Depende del esquemático', '[FALTANTE]'],
+       ['L-03', 'Designadores normalizados', 'ASME Y14.44, correlativos', 'U1–U3, R1–R4, C1, J1 correlativos; la fotorresistencia está rotulada "LDR" en lugar de un designador normalizado', 'Parcial'],
+       ['L-04', 'Esquemático membretado', 'Título, autor, fecha, revisión, hoja', 'Sin hoja membretada en el repositorio', '[FALTANTE]'],
+       ['L-05', 'Pista de señal', '≥ 10 mil (0,254 mm)', 'Señales a 1,0 mm = 39 mil', 'Cumple'],
+       ['L-06', 'Pista de alimentación', '≥ 15 mil (0,381 mm)', '3V3 a 1,2 mm = 47 mil; potencia y GND a 1,5 mm = 59 mil', 'Cumple'],
+       ['L-07', 'Unidades en mil', 'Diseño acotado en mil', 'El .brd se generó y acotó en mm (rejilla de 1,27 mm = 50 mil)', 'No cumple'],
+       ['L-08', 'Verificación ERC y DRC', 'Reportes sin errores', 'pcb/verificar.py comprueba conectividad y separaciones (mínima 0,74 mm = 29 mil ≥ 6 mil); falta el reporte DRC de Fusion y el ERC', 'Parcial']],
+      [1.3, 3.0, 3.1, 6.2, 2.0])
+P('La separación mínima (29 mil) y la distancia del cobre al borde (≥ 1,15 mm = 45 mil) superan los mínimos. El aislamiento del relleno de GND es 0,8 mm = 31 mil, por debajo de los 40 mil que la guía sugiere como opción; '
+  'se eligió así para dejar más cobre y menos material que atacar con cloruro férrico. Las pistas son de 2,6 a 4 veces más anchas que el mínimo porque una placa planchada pierde borde en el ataque químico.')
+P('[FALTANTE: exportar de Fusion el esquemático en hoja membretada (marco con título SIMON, autores, fecha, revisión y hoja 1/1) y las capturas de los reportes ERC y DRC sin errores. Si se puede, crear las clases de red SIGNAL (10 mil) y POWER (15 mil) y pasar las reglas de diseño a mil antes del DRC]')
+H2('5.6 Estructura mecánica')
 P('La estructura se diseñó en SolidWorks con piezas generadas por scripts de Python y se imprimió en 3D: caja de la PCB, base giratoria para orientar el panel en azimut, '
   'y módulo del panel con transportador para fijar la inclinación (50° en las pruebas). La LDR y el LM35 van en el marco del panel, en el mismo plano que la celda.')
+P('La Práctica de laboratorio 3 [16] estima la inclinación óptima fija para Antiguo Cuscatlán en β ≈ 14° (cercana a la latitud de 13,67° N), pensada para todo el año. Las pruebas de SIMON fueron en noviembre por la mañana, '
+  'con el sol al sur y bajo (declinación ≈ −19°), así que la incidencia perpendicular pide más inclinación. La calibración con la sesión 35 (sección 7.4) confirmó que 50° ajusta mejor a la corriente medida que 30° o 40°. '
+  'Para una instalación permanente convendría bajar a 14–20°. [FALTANTE: si tienen el reporte de la Práctica 3, citar sus mediciones de potencia contra ángulo]')
 FIGURA([MEDIA / 'image5.jpg', MEDIA / 'image7.jpg'], 'Caja de la PCB (izquierda) y módulo del panel con el transportador de inclinación (derecha) en SolidWorks.')
 FIGURA([MEDIA / 'image8.jpg', MEDIA / 'image9.jpg'], 'Prototipo impreso y ensamblado.')
 P('[FALTANTE: foto actual del prototipo instalado al aire libre (con la ESP32-CAM montada) y foto de la PCB poblada; las de arriba son del avance 3]')
-H2('5.6 ESP32-CAM')
+H2('5.7 ESP32-CAM')
 P('Una ESP32-CAM independiente (firmware esp32cam_simon.ino, sensor OV3660, JPEG de 640 × 480) sube una fotografía del panel cada 3,5 min a POST /simon/api/foto; '
   'si no hay Wi-Fi crea la red SIMON_CAM. Las fotos sirven para documentar el estado del panel antes y después de ensuciarlo. Todavía no entran al modelo.')
 P('[FALTANTE: una o dos fotos tomadas por la ESP32-CAM (dueber.dev/simon/api/foto/ultima) del panel limpio y sucio]')
@@ -405,7 +427,7 @@ P('La captura muestra la alerta funcionando, pero también una falsa alarma: ese
 # ================================================================= 7. CAMPO Y CALIBRACIÓN
 H1('7. Prototipo en campo, calibración e incertidumbre')
 H2('7.1 Registro de campo')
-P(f'La Tabla 7 lista las sesiones reales: medidas por el ESP32 al aire libre con el panel conectado, a ≈1 lectura por segundo. Suman {f(T["lecturas"], 0)} lecturas y {f(T["horas"], 2)} h en {T["dias"]} días. '
+P(f'La Tabla 8 lista las sesiones reales: medidas por el ESP32 al aire libre con el panel conectado, a ≈1 lectura por segundo. Suman {f(T["lecturas"], 0)} lecturas y {f(T["horas"], 2)} h en {T["dias"]} días. '
   'Las demás sesiones de la base son pruebas bajo techo, de noche o de conexión (se usan para medir el offset en oscuridad) o las sesiones sintéticas mencionadas en la nota inicial.')
 TABLA('Sesiones reales al aire libre (panel limpio, 50°).',
       ['Sesión', 'Fecha', 'Horario', 'Min', 'Lecturas', 'Vmax (V)', 'Imax (mA)', 'Pmax (mW)', 'T (°C)', 'LDR sat. (%)'],
@@ -440,7 +462,7 @@ TABLA('Resumen de la validación contra instrumentos de referencia.',
       [2.2, 4.4, 1.5, 2.3, 2.3, 2.9])
 P('[VERIFICAR: en el Drive hay dos tablas "Tester vs Dashboard" (Anexo B). No se usan aquí porque en la primera la corriente del dashboard es exactamente 0,978 veces la del multímetro en las 7 filas y el voltaje ≈1,025 veces, '
   'lo que es más propio de una columna calculada con fórmula que de lecturas independientes; y en la segunda V/I ≈ 93 Ω, incompatible con la carga de 30 Ω. Si son mediciones reales, documentar cómo se tomaron y con qué carga]')
-P('[FALTANTE: 10 pares reales de V e I (multímetro contra la vista Análisis, mismo segundo) y 5 pares de temperatura con termómetro infrarrojo. Con eso se llena la Tabla 9 en una hora de sol]')
+P('[FALTANTE: 10 pares reales de V e I (multímetro contra la vista Análisis, mismo segundo) y 5 pares de temperatura con termómetro infrarrojo. Con eso se llena la Tabla 10 en una hora de sol]')
 H2('7.4 Calibración de la irradiancia')
 P('El script ml/calibrar.py usa la sesión 35 para obtener la corriente del panel por cada 1000 W/m², comparando los minutos de sol directo estable contra la irradiancia de cielo despejado '
   'calculada para San Salvador en el plano del panel (posición solar de la NOAA, modelo de Haurwitz y modelo isotrópico de plano inclinado). El resultado es '
@@ -545,11 +567,11 @@ P('[FALTANTE: una semana de registro diario en el mismo horario, sin limpiar el 
 H1('9. Resultados y respuesta a la pregunta retadora')
 TABLA('Síntesis de resultados.',
       ['Aspecto', 'Resultado', 'Evidencia'],
-      [['Adquisición', f'{f(T["lecturas"], 0)} lecturas reales a 1 Hz, {f(T["horas"], 2)} h en {T["dias"]} días; P = V·I consistente al {f(R["P_vs_VI"]["error_medio_pct"], 3)} %', 'Tabla 7, sección 7.2'],
-       ['Resolución y ruido', f'V: 4 mV y {f(RU["V"]*1000, 1)} mV de ruido; I: 0,08 mA y {f(RU["I"], 2)} mA; T: 0,1 °C', 'Tabla 8'],
+      [['Adquisición', f'{f(T["lecturas"], 0)} lecturas reales a 1 Hz, {f(T["horas"], 2)} h en {T["dias"]} días; P = V·I consistente al {f(R["P_vs_VI"]["error_medio_pct"], 3)} %', 'Tabla 8, sección 7.2'],
+       ['Resolución y ruido', f'V: 4 mV y {f(RU["V"]*1000, 1)} mV de ruido; I: 0,08 mA y {f(RU["I"], 2)} mA; T: 0,1 °C', 'Tabla 9'],
        ['Punto de operación', f'Carga de {f(R["carga_ohm"]["mediana"], 2)} Ω; panel como fuente de corriente, ≈45 % del MPP', 'Figura 1'],
        ['Irradiancia', '101,6 ± 5,2 mA por 1000 W/m²; LDR saturada desde ≈650 W/m²', 'Sección 7.4'],
-       ['Mejor modelo con datos reales', f'Fórmula física, R² = {f(mf["sint→real R2"], 2)}, MAE = {f(mf["sint→real MAE_mW"])} mW', 'Tabla 10'],
+       ['Mejor modelo con datos reales', f'Fórmula física, R² = {f(mf["sint→real R2"], 2)}, MAE = {f(mf["sint→real MAE_mW"])} mW', 'Tabla 11'],
        ['Detector (sintético)', f'{D["tp"]}/{D["tp"] + D["fn"]} ventanas detectadas, {D["fp"]} falsa alarma', 'Figura 13'],
        ['Detector (real, panel limpio)', f'{f(PR["falsas_alarmas_min_pct"])} % de minutos bajo el umbral por sombra y nubes', 'Figura 14']],
       [3.6, 7.6, 4.4])
@@ -557,6 +579,8 @@ P('**Respuesta a la pregunta retadora.** Sí es posible predecir el momento de m
   'funciona de punta a punta, del sensor a una alerta con causa y acción en el dashboard, y la lógica detecta la suciedad cuando se conoce la verdad. Con el hardware actual, sin embargo, la predicción todavía no es '
   'confiable en campo, por una razón concreta y medida: la LDR se satura y el modelo pierde su referencia de luz justo en las condiciones de sol en que se decide el mantenimiento. '
   'La respuesta, por lo tanto, es: el método es correcto y el cuello de botella es la medición de irradiancia, no el modelo.')
+P('Este resultado cierra la hipótesis planteada en la Guía de Laboratorio N.º 1 [16]: distinguir un día nublado (cae la corriente, pero también la luz de referencia) de un panel sucio (cae la corriente con luz normal). '
+  'SIMON lo implementa comparando la potencia medida con la que predice la luz de la LDR, y la limitación encontrada es la que anticipaba la guía: hace falta una irradiancia de referencia confiable.')
 P('[ASUMIDO: esta redacción de la respuesta; ajustarla si las pruebas del 27 (suciedad real, validación) cambian los números]')
 
 # ================================================================= 10. LIMITACIONES
@@ -567,7 +591,7 @@ TABLA('Limitaciones abiertas y mejora propuesta.',
        ['2', 'Pocos datos reales: 415 min en 4 días, siempre con el panel limpio.', 'Campaña con sesiones limpias, sucias y con sombra, con bitácora y fotos de la ESP32-CAM.'],
        ['3', 'El LM35 se alimenta con 3,3 V (mínimo de hoja de datos: 4 V) y está sin contacto térmico con la celda.', 'Alimentarlo con 5 V o cambiar a DS18B20; pegarlo a la parte trasera con pasta térmica.'],
        ['4', 'La carga fija de 30 Ω no lleva el panel al MPP y no permite trazar la curva I-V automáticamente.', 'Carga electrónica con MOSFET y PWM para barrer la curva cada cierto tiempo (Isc, Voc, MPP y FF en línea).'],
-       ['5', 'La validación contra instrumentos de referencia no está documentada con datos.', 'Completar la Tabla 9 con 10 pares por variable.'],
+       ['5', 'La validación contra instrumentos de referencia no está documentada con datos.', 'Completar la Tabla 10 con 10 pares por variable.'],
        ['6', 'El offset de 0,6 mA del INA219 no se corrige.', 'Restarlo en el dashboard o pasar al INA226 (2,5 µV por paso).'],
        ['7', 'El power bank se apaga con el consumo bajo del ESP32.', 'Ya mitigado con ráfagas de Wi-Fi; a futuro, una batería LiFePO4 cargada por el propio panel.'],
        ['8', 'La sombra de edificios temprano se confunde con suciedad o nubes.', 'Excluir de la alerta las horas con sombra conocida del sitio, o usar las fotos de la cámara como entrada.'],
@@ -595,7 +619,11 @@ for ref in ['[1] Espressif Systems, «ESP32 Series Datasheet». https://document
             '[9] D. C. Jordan y S. R. Kurtz, «Photovoltaic Degradation Rates—An Analytical Review», Progress in Photovoltaics, vol. 21, n.º 1, pp. 12–29, 2013.',
             '[10] Open-Meteo, «Weather Forecast API» (global_tilted_irradiance, temperature_2m). https://open-meteo.com/en/docs',
             '[11] F. Pedregosa et al., «Scikit-learn: Machine Learning in Python», Journal of Machine Learning Research, vol. 12, pp. 2825–2830, 2011.',
-            '[12] Repositorio del proyecto: https://github.com/dueber-dev/SIMON-Sistema-de-Monitoreo-Neuronal']:
+            '[12] Repositorio del proyecto: https://github.com/dueber-dev/SIMON-Sistema-de-Monitoreo-Neuronal',
+            '[13] S. Diallo, F. Z. Melhaoui, M. Rafi y A. Elassoudi, «Understanding Photovoltaic Module Degradation: An Overview of Critical Factors, Models, and Reliability Enhancement Methods», E3S Web of Conferences, vol. 469, art. 00011, 2023. doi: 10.1051/e3sconf/202346900011',
+            '[14] Key Institute, «Lineamientos para el Diseño de Esquemáticos y Fabricación de PCBs», documento del curso Semiconductores, 2026.',
+            '[15] IPC, IPC-2221: Generic Standard on Printed Board Design.',
+            '[16] Key Institute, «Guía de Laboratorio N.º 1: Caracterización multivariable y medición de variables eléctricas y ambientales» y «Práctica de laboratorio 3: Influencia del ángulo de inclinación y la orientación de un panel solar», curso Semiconductores, 2026.']:
     P(ref)
 
 # ================================================================= ANEXOS
@@ -673,7 +701,7 @@ TABLA('Autoevaluación por criterio (estimada) y qué falta para el nivel 4.',
       ['Criterio', 'Nivel estimado hoy', 'Qué falta para 4', 'Tiempo'],
       [['A1 Marco teórico', '4', 'Cita de clase sobre LID/PID si la piden', '10 min'],
        ['A1 Caracterización', '2', 'Barrido I-V real en 2 condiciones, coeficiente térmico experimental, datos de placa del panel', '1–2 h al sol'],
-       ['A1 Diseño y metodología', '3–4', 'Foto actual del prototipo con la cámara; confirmar alimentación del LM35', '15 min'],
+       ['A1 Diseño y metodología', '3', 'Esquemático membretado y ERC/DRC (lineamientos L-01 a L-08); foto actual del prototipo; confirmar alimentación del LM35', '45 min'],
        ['A2 Prototipo y calibración', '2–3', '10 pares V/I contra multímetro, 5 de temperatura; bitácora de sesiones', '1 h al sol'],
        ['A3 Modelo y alertas', '3', 'Una sesión real con el panel sucio y otra con sombra para medir la detección real', '2 sesiones de 1 h'],
        ['Formato', '—', 'Revisar que la portada y el índice coincidan con la plantilla de clase; actualizar el índice (clic derecho → Actualizar campos)', '5 min']],
@@ -681,10 +709,12 @@ TABLA('Autoevaluación por criterio (estimada) y qué falta para el nivel 4.',
 P('**Lista corta de lo que solo el equipo puede aportar:**')
 L(['Marca, modelo y datos de placa del panel (foto de la etiqueta trasera) y área de las celdas.',
    'Barrido I-V con resistencias en sol pleno y en otra condición (Tabla 3).',
-   '10 pares V e I y 5 pares de temperatura contra instrumentos (Tabla 9).',
+   '10 pares V e I y 5 pares de temperatura contra instrumentos (Tabla 10).',
    'Una sesión real con el panel ensuciado y una con sombra parcial, con fotos de la ESP32-CAM.',
-   'Bitácora de las sesiones reales (Tabla 7) y confirmación del LM35 a 3,3 V o 5 V.',
+   'Bitácora de las sesiones reales (Tabla 8) y confirmación del LM35 a 3,3 V o 5 V.',
    'Origen de las tablas de validación del Drive (Anexo B) y de las sesiones 21–52.',
+   'Reportes de la Guía de Laboratorio N.º 1 y de la Práctica 3 (tablas A–D y potencia contra ángulo).',
+   'Esquemático membretado y reportes ERC y DRC exportados de Fusion.',
    'Foto actual del prototipo armado al aire libre.'])
 
 doc.save(SALIDA)
