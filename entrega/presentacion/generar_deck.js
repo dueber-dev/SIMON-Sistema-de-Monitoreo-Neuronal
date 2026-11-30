@@ -47,6 +47,11 @@ function img(slide, p, box, align = "c", valign = "m", name) {
   return { x, y, w, h };
 }
 const kicker = () => {};
+// Imagen que llena la caja recortando lo que sobre (sangrado editorial)
+function cover(slide, p, box, name) {
+  const d = sizeOf(F(p)), r = d.width / d.height;
+  slide.addImage({ path: F(p), x: box.x, y: box.y, w: box.h * r, h: box.h, sizing: { type: "cover", w: box.w, h: box.h }, objectName: name, altText: name });
+}
 const _kickerOld = (s, n, t, x = M, y = 0.55) =>
   s.addText(`${n}   ${t.toUpperCase()}`, { x, y, w: 8, h: 0.3, fontSize: 11, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true, objectName: "kicker" });
 const title = (s, t, o = {}) =>
@@ -99,7 +104,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "02", "La propuesta");
   title(s, "SIMON le dice al dueño cuándo limpiar, y por qué");
-  img(s, "entrega/informe-latex/figuras/prototipo_1.jpg", { x: M, y: 2.0, w: W - 2 * M, h: 3.35 }, "c", "t", "foto_prototipo");
+  cover(s, "entrega/informe-latex/figuras/prototipo_1.jpg", { x: 0, y: 1.45, w: W, h: 4.0 }, "foto_prototipo");
   const cols = [
     ["Mide", "Voltaje, corriente, temperatura y luz cada segundo, más una foto del panel cada pocos minutos."],
     ["Compara", "Un modelo entrenado con nuestros datos predice cuánto debería producir el panel limpio en ese momento."],
@@ -107,8 +112,8 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   ];
   cols.forEach(([h, t], i) => {
     const x = M + i * 4.1;
-    s.addText(h, { x, y: 5.55, w: 3.8, h: 0.45, fontFace: THEME.headFontFace, bold: true, charSpacing: -1, fontSize: 22, color: C.text1, margin: 0, isTextBox: true, objectName: "col_titulo" });
-    body(s, t, { x, y: 6.0, w: 3.75, h: 0.95 }, { size: 13, color: C.text2 });
+    s.addText(h, { x, y: 5.7, w: 3.8, h: 0.45, fontFace: THEME.headFontFace, bold: true, charSpacing: -1, fontSize: 22, color: C.text1, margin: 0, isTextBox: true, objectName: "col_titulo" });
+    body(s, t, { x, y: 6.15, w: 3.75, h: 0.85 }, { size: 13, color: C.text2 });
   });
   s.addNotes("Tres verbos. Mide, compara, avisa. Lo que nos diferencia es el segundo: no comparamos contra la ficha técnica, comparamos contra lo que el panel debería dar hoy, con esta luz y esta temperatura.");
 }
@@ -118,8 +123,8 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "03", "Diseño mecánico");
   title(s, "Una estación pensada para quedarse en campo", { w: 11.8 });
-  img(s, "entrega/informe-latex/figuras/cad_modulo.jpg", { x: M, y: 1.95, w: W - 2 * M, h: 4.55 }, "c", "m", "cad_estacion");
-  cap(s, "Módulo del panel en SolidWorks: inclinación ajustable con transportador, base giratoria y caja de la electrónica. Todo impreso en 3D.", { x: M, y: 6.55, w: 10, h: 0.4 });
+  img(s, "entrega/informe-latex/figuras/cad_modulo.jpg", { x: 0, y: 1.5, w: W, h: 5.0 }, "c", "t", "cad_estacion");
+  cap(s, "Módulo del panel en SolidWorks: inclinación ajustable con transportador, base giratoria y caja de la electrónica. Todo impreso en 3D.", { x: M, y: 6.6, w: 10, h: 0.4 });
   s.addNotes("Explicar en 20 segundos: el panel se inclina, la cámara mira el panel desde arriba para la inspección visual y la electrónica va protegida en su caja. Todo lo diseñamos e imprimimos nosotros.");
 }
 
@@ -127,11 +132,11 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
 {
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "04", "Electrónica");
-  title(s, "De la protoboard a una PCB propia", { w: 11.8 });
-  const a = img(s, "entrega/informe-latex/figuras/cad_caja.jpg", { x: M, y: 1.95, w: 7.0, h: 4.4 }, "l", "t", "cad_caja");
-  const b = img(s, "entrega/informe-latex/figuras/pcb_fabricada.jpg", { x: 7.95, y: 1.95, w: W - M - 7.95, h: 4.4 }, "r", "t", "pcb_fabricada");
-  cap(s, "Caja de la electrónica, cerrada y abierta.", { x: a.x, y: Math.max(a.y + a.h, b.y + b.h) + 0.15, w: a.w, h: 0.35 });
-  cap(s, "PCB de una cara, 88 × 50 mm, fabricada por el equipo.", { x: b.x, y: Math.max(a.y + a.h, b.y + b.h) + 0.15, w: b.w, h: 0.35 });
+  cover(s, "entrega/informe-latex/figuras/pcb_fabricada.jpg", { x: 0, y: 0, w: 6.4, h: H }, "pcb_fabricada");
+  s.addText("De la protoboard a una PCB propia", { x: 6.95, y: 0.6, w: 5.8, h: 1.3, fontFace: THEME.headFontFace, bold: true, charSpacing: -1, fontSize: 32, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "titulo" });
+  const a = img(s, "entrega/informe-latex/figuras/cad_caja.jpg", { x: 6.95, y: 2.25, w: 5.8, h: 2.6 }, "l", "t", "cad_caja");
+  cap(s, "Caja de la electrónica, cerrada y abierta.", { x: 6.95, y: a.y + a.h + 0.15, w: 5.8, h: 0.35 });
+  cap(s, "A la izquierda: PCB de una cara, 88 × 50 mm, fabricada por el equipo. ESP32, INA219, LM35 y LDR en una sola placa.", { x: 6.95, y: a.y + a.h + 0.6, w: 5.8, h: 0.6 });
   s.addNotes("ESP32, INA219 para voltaje y corriente, LM35 para temperatura y una LDR para la luz. Todo en una PCB de una cara que diseñamos y fabricamos, dentro de una caja ventilada.");
 }
 
@@ -140,7 +145,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "05", "Cómo viaja el dato");
   title(s, "Del sensor al celular, cada segundo", { w: 11.8 });
-  img(s, "entrega/informe-latex/figuras/f10_arquitectura.png", { x: M, y: 2.2, w: W - 2 * M, h: 3.6 }, "c", "m", "arquitectura");
+  img(s, "entrega/informe-latex/figuras/f10_arquitectura.png", { x: 0.3, y: 1.45, w: W - 0.6, h: 4.3 }, "c", "m", "arquitectura");
   const items = [["1 Hz", "lecturas por segundo"], ["68 USD", "costo total del prototipo"], ["0", "servidores propios: corre en Cloudflare"]];
   items.forEach(([n, t], i) => {
     const x = M + i * 4.1;
@@ -155,12 +160,12 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "06", "El modelo");
   title(s, "El modelo sabe cuánto debería producir el panel", { w: 11.8 });
-  img(s, "entrega/informe-latex/figuras/f06_real_vs_predicho.png", { x: M, y: 2.0, w: 7.6, h: 4.85 }, "l", "m", "real_vs_predicho");
+  img(s, "entrega/informe-latex/figuras/f06_real_vs_predicho.png", { x: 0.3, y: 1.4, w: 8.9, h: 5.85 }, "l", "t", "real_vs_predicho");
   const st = [["0,87", "R² en datos reales de campo"], ["8,3 %", "error medio con buena luz"], ["2 103", "minutos reales, 12 sesiones"]];
   st.forEach(([n, t], i) => {
     const y = 2.1 + i * 1.55;
-    s.addText(n, { x: 8.75, y, w: 4, h: 0.75, fontFace: THEME.headFontFace, bold: true, charSpacing: -1, fontSize: 40, color: C.text1, margin: 0, isTextBox: true, objectName: "dato" });
-    body(s, t, { x: 8.75, y: y + 0.75, w: 4, h: 0.4 }, { size: 14, color: C.text2 });
+    s.addText(n, { x: 9.55, y, w: 3.3, h: 0.75, fontFace: THEME.headFontFace, bold: true, charSpacing: -1, fontSize: 40, color: C.text1, margin: 0, isTextBox: true, objectName: "dato" });
+    body(s, t, { x: 9.55, y: y + 0.75, w: 3.3, h: 0.4 }, { size: 14, color: C.text2 });
   });
   s.addNotes("Probamos cinco modelos: fórmula física, regresión lineal, gradient boosting, red neuronal y un híbrido. Gradient boosting ganó: R² 0,87 y 8,3 % de error en datos reales que el modelo no vio al entrenar. La fórmula física sola se queda en 18,5 %.");
 }
@@ -201,12 +206,12 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "08", "Lo que aprendimos del prototipo");
   title(s, "El límite es un sensor de 0,50 USD, no el método", { w: 11.8 });
-  img(s, "entrega/informe-latex/figuras/f03_ldr_saturacion.png", { x: M, y: 2.05, w: 6.9, h: 4.6 }, "l", "m", "ldr_saturacion");
+  img(s, "entrega/informe-latex/figuras/f03_ldr_saturacion.png", { x: 0.3, y: 1.4, w: 8.6, h: 5.85 }, "l", "t", "ldr_saturacion");
   body(s, [
     { text: "La fotorresistencia que mide la luz se satura a partir de unos 650 W/m². Justo con el sol fuerte, que es cuando se decide el mantenimiento, el modelo pierde su referencia.", options: { breakLine: true, paraSpaceAfter: 14 } },
     { text: "Por eso en campo todavía da falsas alarmas. La lógica funciona cuando la luz se mide bien; lo que falta es un mejor sensor de luz.", options: { breakLine: true, paraSpaceAfter: 14 } },
     { text: "Esto es un MVP: probamos la cadena completa con 68 USD.", options: { bold: true } },
-  ], { x: 7.9, y: 2.15, w: 4.85, h: 4.5 }, { size: 15 });
+  ], { x: 9.2, y: 1.6, w: 3.55, h: 5.2 }, { size: 14 });
   s.addNotes("Ser directos: preferimos decirlo nosotros antes que lo pregunten. El cuello de botella está identificado y medido. Y es barato de resolver. Esto lleva a la siguiente lámina: qué pasa con más inversión.");
 }
 
