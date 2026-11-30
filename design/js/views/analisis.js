@@ -1,7 +1,7 @@
 import { METRICS as M, SESSIONS, getSession, sessionData, summarize, toCSV, val, decOf } from '../sim.js';
 import { config } from '../store.js';
 import { lineChart, scatter, bars, histogram, fmt, hhmmss } from '../charts.js';
-import { polyfit, lstsq, rendimientoModelo, causaProbable, pedirPredicciones, faltanPredicciones, UMBRAL_PR } from '../ml.js';
+import { polyfit, lstsq, rendimientoModelo, causaProbable, pedirPredicciones, faltanPredicciones, UMBRAL_PR, effNube } from '../ml.js';
 import { irradiance, gPanel, efficiency, etaNominal, etaThreshold, pTheory, maintenance } from '../physics.js';
 import { $, $$, ic, viewHeader, download, relDay, durFmt, timeFmt, toast, infoBtn } from '../ui.js';
 
@@ -114,8 +114,13 @@ function renderSeries() {
     legend = `<span><i style="--mc:var(--warning)"></i>Umbral de alerta</span>`;
   }
   if (metric === 'e') {
-    o.ref = [{ y: etaNominal(), label: `nominal ${fmt(etaNominal(), 1)} % (ficha)`, align: 'right' }];
-    legend = `<span><i style="--mc:var(--ink-3)"></i>Nominal (ficha, informativa)</span>`;
+    // Umbral = 85 % de la eficiencia que espera el modelo (misma condición que la alerta).
+    // No se usa la nominal de ficha: con la carga de 30 Ω la eficiencia real crece con la luz.
+    const conPred = pts.filter(d => effNube(d) !== undefined);
+    o.series.unshift({ data: conPred, y: d => UMBRAL_PR * effNube(d), color: '--warning', name: 'Umbral' });
+    o.series.unshift({ data: conPred, y: d => effNube(d), color: '--ink-3', name: 'Esperada' });
+    o.ref = [];
+    legend = `<span><i style="--mc:var(--ink-3)"></i>Esperada (modelo)</span><span><i style="--mc:var(--warning)"></i>Umbral de mantenimiento · ${fmt(UMBRAL_PR * 100, 0)} % de la esperada</span>`;
   }
   $('#an-ts-info', root).innerHTML = infoBtn(metric === 'p' ? 'teorica' : metric, m.label.toLowerCase());
   $('#an-ts-sub', root).innerHTML = `<div class="legend">${legend}<span style="color:var(--ink-3)">${m.label} (${m.unit}) · ${pts.length.toLocaleString('es')} muestras</span></div>`;

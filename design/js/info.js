@@ -47,7 +47,7 @@ export const INFO = {
     que: 'Qué fracción de la energía solar que llega al panel se convierte en electricidad.',
     porque: 'Es el indicador que el modelo de ML va a predecir y el que revela suciedad o degradación, porque no depende de cuánta luz haya.',
     como: `η = P / (G · A), con A = ${n(config.panel.area, 0)} cm². Se compara con la nominal: ${n(etaNominal())} % = P_nom / (1000 W/m² · A).`,
-    umbral: 'Informativa: no dispara mantenimiento. La nominal supone el punto de máxima potencia; con la carga fija de 30 Ω el panel entrega ~45 % de eso, así que la real siempre queda debajo. El mantenimiento se decide con el rendimiento vs modelo (umbral 85 %).',
+    umbral: 'Línea amarilla = 85 % de la eficiencia que el modelo espera para el panel limpio en ese instante. Si la real queda debajo de forma sostenida (10 min con buena luz), toca mantenimiento. No se usa la nominal de ficha (9,1 %): con la carga fija de 30 Ω el panel nunca llega a su punto de máxima potencia y su eficiencia sube con la luz (P ≈ I²R, I ∝ G), así que contra la ficha siempre se vería «sucio». ¿Por qué 85 %? Limpio rinde 1,00 de lo esperado y con polvo ligero 0,80: el 85 % detectó las 21 ventanas sucias de prueba con 1 falsa alarma en 82 limpias.',
   }),
   pr: () => ({
     title: 'Rendimiento vs modelo',

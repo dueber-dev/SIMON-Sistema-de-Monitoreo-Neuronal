@@ -85,7 +85,6 @@ function mount(el) {
           </div>
           <h3 class="card__title" style="font-size:13.5px;margin-top:16px">Mantenimiento ${infoBtn('mant', 'alerta de mantenimiento')}</h3>
           <div class="form" style="margin-top:8px">
-            ${num('alertas.mant', 'Umbral de rendimiento', '%', 1, '% de la eficiencia nominal')}
             ${num('alertas.mantGmin', 'Irradiancia mínima', 'W/m²', 10, 'Con menos luz no se evalúa')}
             ${num('alertas.mantMin', 'Ventana sostenida', 'min', 1, 'Mediana de este periodo')}
           </div>
@@ -170,7 +169,7 @@ function previews() {
   $('#pv-panel', root).innerHTML = `Eficiencia nominal: <b>${fmt(etaNominal(draft), 2)} %</b> = ${fmt(p.nominal, 1)} W / (1000 W/m² × ${fmt(p.area / 1e4, 4)} m²)`
     + (p.verificado ? '' : `<br><span class="st-warning">▲</span> Valores de ejemplo: reemplázalos con la ficha técnica del panel real. La eficiencia depende directamente de la potencia nominal y del área.`);
   const a = draft.alertas;
-  $('#pv-alert', root).innerHTML = `Revisar el panel si la eficiencia mediana de ${fmt(a.mantMin, 0)} min, con irradiancia ≥ ${fmt(a.mantGmin, 0)} W/m², baja de <b>${fmt(etaThreshold(draft), 2)} %</b> (${fmt(a.mant, 0)} % de ${fmt(etaNominal(draft), 2)} %).`;
+  $('#pv-alert', root).innerHTML = `Umbral de mantenimiento: <b>85 %</b> de la potencia que el modelo espera para el panel limpio, sostenido 10 min con buena luz. Sale de la validación: limpio rinde 1,00, con polvo ligero 0,80; con 85 % se detectaron 21/21 ventanas sucias con 1 falsa alarma en 82.`;
   const g = s.ldrInvertir ? 100 - last.g : last.g;
   $('#pv-sens', root).innerHTML = `Lectura actual: <b>${fmt(g, 1)} %</b> de luz ≈ <b>${fmt(irradiance(last.g, draft), 0)} W/m²</b>${s.ldrCalibrado ? '' : ' (estimada, sin calibrar)'} · temperatura <b>${fmt(last.t + s.lm35Offset, 1)} °C</b>`
     + `<br>Irradiancia por el panel: <b>${fmt(irradiancePanel(last.i, last.t, draft), 0)} W/m²</b> = 1000 × ${fmt(last.i, 1)} mA / (${fmt(s.kCarga, 2)} × ${fmt(draft.panel.isc, 0)} mA)`;

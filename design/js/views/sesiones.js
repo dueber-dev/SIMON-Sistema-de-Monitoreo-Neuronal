@@ -2,6 +2,7 @@ import { SESSIONS, getSession, sessionData, sessionStart, summarize, toCSV } fro
 import { config } from '../store.js';
 import { lineChart, spark, fmt } from '../charts.js';
 import { maintenance } from '../physics.js';
+import { rendimientoModelo, UMBRAL_PR } from '../ml.js';
 import { $, $$, ic, viewHeader, download, toast, relDay, durFmt, timeFmt, dayKey, dateFmt } from '../ui.js';
 import { NUBE, nube, programarSesion, cancelarSesion } from '../nube.js';
 
@@ -151,7 +152,7 @@ function renderCompare() {
     ${row('Potencia media', A.sm.meanP, B.sm.meanP, 0, 'mW')}
     ${row('Potencia pico', A.sm.peak, B.sm.peak, 0, 'mW')}
     ${row('Eficiencia (mediana)', A.mt.median ?? NaN, B.mt.median ?? NaN, 2, '%')}
-    ${row('Rendimiento vs nominal', A.mt.ratio ?? NaN, B.mt.ratio ?? NaN, 0, '%')}
+    ${row('Rendimiento vs modelo', (rendimientoModelo(A.d)?.pr ?? NaN) * 100, (rendimientoModelo(B.d)?.pr ?? NaN) * 100, 0, '%')}
     ${row('Temperatura media', A.sm.meanT, B.sm.meanT, 1, '°C')}</tbody>`;
 }
 
@@ -159,7 +160,7 @@ function renderList() {
   $('#se-list', root).innerHTML = SESSIONS.map(s => {
     const d = sessionData(s), sm = summarize(d), start = sessionStart(s);
     const tag = (s.live ? '<span class="tag tag--live">En vivo</span>' : s.estado === 'interrumpida' ? '<span class="tag tag--warn">Interrumpida</span>' : s.nota ? `<span class="tag">${s.nota}</span>` : '')
-      + (!s.live && maintenance(d, config, Infinity).state === 'revisar' ? `<span class="tag tag--warn">${ic('i-wrench', 11)} Revisar panel</span>` : '');
+      + (!s.live && (rendimientoModelo(d)?.pr ?? 1) < UMBRAL_PR ? `<span class="tag tag--warn">${ic('i-wrench', 11)} Revisar panel</span>` : '');
     const search = `${s.id} ${s.file} ${relDay(start)} ${dateFmt(start)}`.toLowerCase();
     return `<div class="srow" data-id="${s.id}" data-rowday="${dayKey(start)}" data-search="${search}">
       <span class="row__icon">${ic('i-sessions', 16, 'style="color:var(--ink-2)"')}</span>

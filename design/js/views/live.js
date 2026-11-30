@@ -147,14 +147,19 @@ function render() {
   const recent = data.slice(-60), sumP = recent.reduce((a, d) => a + d.p, 0), sumT = recent.reduce((a, d) => a + pTheory(gPanel(d), d.t), 0);
   $('#ratio-th', root).textContent = sumT > 0 ? fmt(sumP / sumT * 100, 0) + ' %' : '—';
 
-  // Eficiencia real vs nominal (informativa). El mantenimiento NO se decide aquí:
-  // la nominal sale de la ficha y el panel trabaja con carga fija de 30 Ω (lejos del MPP),
-  // así que la real siempre queda por debajo. La alerta usa el rendimiento vs modelo (umbral 85 %).
-  const lit = pts.filter(d => irradiance(d.g) >= 50);
+  // Eficiencia real vs umbral de mantenimiento. El umbral NO es un % de la nominal de ficha:
+  // con la carga fija de 30 Ω el panel trabaja lejos del MPP y su eficiencia sube con la luz
+  // (P ≈ I²R e I ∝ G, así que η ∝ G). Una línea fija no sirve. El umbral es el 85 % de la
+  // eficiencia que el modelo espera para el panel limpio en cada instante: si la real queda
+  // debajo de forma sostenida, es la misma condición que dispara la alerta (rendimiento < 85 %).
+  const lit = pts.filter(d => irradiance(d.g) >= 50), conPred = lit.filter(d => effNube(d) !== undefined);
   lineChart($('#ch-e', root), {
-    series: [{ data: lit, y: d => efficiency(d.p, d.g), color: '--c-e' }], unit: '%', dec: 2, area: false,
-    ref: [{ y: etaN, label: `nominal ${fmt(etaN, 1)} % (ficha, en MPP)`, align: 'right' }],
-    aria: 'Eficiencia real frente a la nominal de ficha',
+    series: [
+      { data: conPred, y: d => effNube(d), color: '--ink-3', name: 'Esperada' },
+      { data: conPred, y: d => UMBRAL_PR * effNube(d), color: '--warning', name: 'Umbral' },
+      { data: lit, y: d => efficiency(d.p, d.g), color: '--c-e', name: 'Real' },
+    ], unit: '%', dec: 2, area: false,
+    aria: 'Eficiencia real frente a la esperada por el modelo y al umbral de mantenimiento (85 % de la esperada)',
   });
   $('#eta-now', root).textContent = fmt(efficiency(last.p, last.g), 2);
 
