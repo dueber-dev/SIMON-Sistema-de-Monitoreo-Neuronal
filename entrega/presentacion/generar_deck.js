@@ -9,12 +9,12 @@ const OUT = process.argv[2];
 
 const THEME = {
   name: "SIMON Editorial",
-  headFontFace: "Playfair Display",
+  headFontFace: "Inter",
   bodyFontFace: "Inter",
   colors: {
     dk1: "111111", lt1: "FFFFFF", dk2: "5F5F5F", lt2: "F3F3F1",
-    accent1: "C2410C", accent2: "111111", accent3: "8A8A8A", accent4: "D6D6D6",
-    accent5: "1F4E79", accent6: "9A3412", hlink: "C2410C", folHlink: "9A3412",
+    accent1: "1F4FBF", accent2: "111111", accent3: "8A8A8A", accent4: "D6D6D6",
+    accent5: "1F4E79", accent6: "1E3A8A", hlink: "1F4FBF", folHlink: "1E3A8A",
   },
 };
 
@@ -50,7 +50,7 @@ function img(slide, p, box, align = "c", valign = "m", name) {
 const kicker = (s, n, t, x = M, y = 0.55) =>
   s.addText(`${n}   ${t.toUpperCase()}`, { x, y, w: 8, h: 0.3, fontSize: 11, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true, objectName: "kicker" });
 const title = (s, t, o = {}) =>
-  s.addText(t, { x: M, y: 0.95, w: o.w || 11.8, h: o.h || 1.2, fontFace: THEME.headFontFace, fontSize: o.size || 36, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "titulo", ...o.extra });
+  s.addText(t, { x: M, y: 0.95, w: o.w || 11.8, h: o.h || 1.2, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: o.size || 32, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "titulo", ...o.extra });
 const body = (s, t, box, o = {}) =>
   s.addText(t, { ...box, fontSize: o.size || 16, color: o.color || C.text1, margin: 0, valign: o.valign || "top", lineSpacingMultiple: 1.25, isTextBox: true, objectName: o.name || "texto", ...o.extra });
 const cap = (s, t, box) =>
@@ -64,15 +64,15 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   s.addText("SIMON  ·  SISTEMA DE MONITOREO Y ALERTA DE MANTENIMIENTO SOLAR", { x: M, y: 0.6, w: 8, h: 0.3, fontSize: 10, bold: true, color: C.accent1, charSpacing: 3, margin: 0, isTextBox: true });
   s.addText([
     { text: "Un panel solar sucio no avisa.", options: { breakLine: true, fontFace: THEME.headFontFace } },
-    { text: "Solo deja de producir.", options: { color: C.accent1, italic: true, fontFace: THEME.headFontFace } },
-  ], { x: M, y: 1.7, w: 7.3, h: 3.2, fontFace: THEME.headFontFace, fontSize: 50, color: C.text1, margin: 0, valign: "top", lineSpacingMultiple: 1.05, isTextBox: true, objectName: "frase" });
+    { text: "Solo deja de producir.", options: { color: C.accent1, fontFace: THEME.headFontFace } },
+  ], { x: M, y: 1.7, w: 7.3, h: 3.2, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 44, color: C.text1, margin: 0, valign: "top", lineSpacingMultiple: 1.05, isTextBox: true, objectName: "frase" });
   body(s, "SIMON mide cada segundo lo que el panel entrega, lo compara con lo que debería entregar y avisa cuándo limpiarlo y por qué.",
     { x: M, y: 4.85, w: 6.6, h: 1.0 }, { size: 16, color: C.text2 });
   s.addText("Luis Germán Dueñas Bernal  ·  Eduardo Noé Figueroa Rodríguez  ·  Dennis Alejandro Palacios López\nSemiconductores  ·  Key Institute  ·  Ing. Karen Pimentel  ·  30 de noviembre de 2026",
     { x: M, y: 6.45, w: 8, h: 0.6, fontSize: 10, color: C.text2, margin: 0, isTextBox: true, lineSpacingMultiple: 1.3 });
   // QR grande
   s.addImage({ path: F("docs/qr-dashboard-simon.png"), x: 8.55, y: 1.15, w: 4.2, h: 4.2, objectName: "qr_dashboard", altText: "QR a dueber.dev/simon" });
-  s.addText("Escaneen ahora", { x: 8.55, y: 5.5, w: 4.2, h: 0.4, fontFace: THEME.headFontFace, fontSize: 20, color: C.text1, align: "center", margin: 0, isTextBox: true });
+  s.addText("Escaneen ahora", { x: 8.55, y: 5.5, w: 4.2, h: 0.4, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 20, color: C.text1, align: "center", margin: 0, isTextBox: true });
   s.addText("Los datos del panel en vivo, mientras hablamos  ·  dueber.dev/simon", { x: 8.3, y: 5.95, w: 4.7, h: 0.35, fontSize: 11, color: C.text2, align: "center", margin: 0, isTextBox: true });
   s.addNotes("Abrir sin saludo largo. Decir la frase y dejar 2 segundos de silencio. Luego: 'Les pedimos que escaneen el QR. Lo que van a ver no es una maqueta: es el panel que tenemos aquí, mandando datos a la nube cada segundo. Durante la presentación pueden ir viendo cómo cambia.' Esperar a que lo escaneen antes de pasar.");
 }
@@ -87,7 +87,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
     { text: "El inversor dice cuánta energía salió. No dice cuánta debió salir, ni por qué faltó.", options: { breakLine: true, paraSpaceAfter: 12 } },
     { text: "Resultado: se limpia tarde y se pierde energía, o se limpia de más y se paga mano de obra que no hacía falta.", options: {} },
   ], { x: M, y: 3.15, w: 6.6, h: 3.4 }, { size: 16 });
-  s.addText("−20 %", { x: 8.3, y: 1.6, w: 4.4, h: 1.9, fontFace: THEME.headFontFace, fontSize: 96, color: C.accent1, margin: 0, align: "left", isTextBox: true, objectName: "cifra" });
+  s.addText("−20 %", { x: 8.3, y: 1.6, w: 4.4, h: 1.9, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 96, color: C.accent1, margin: 0, align: "left", isTextBox: true, objectName: "cifra" });
   rule(s, 8.35, 3.65, 4.3);
   body(s, "de energía con polvo ligero en nuestro panel. A la vista seguía pareciendo limpio.", { x: 8.35, y: 3.85, w: 4.3, h: 1.1 }, { size: 16 });
   cap(s, "Rendimiento mediano 0,80 frente a 1,00 limpio. Simulación calibrada con la sesión real del 13 de noviembre.", { x: 8.35, y: 5.1, w: 4.3, h: 0.8 });
@@ -107,7 +107,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   ];
   cols.forEach(([h, t], i) => {
     const x = M + i * 4.1;
-    s.addText(h, { x, y: 5.55, w: 3.8, h: 0.45, fontFace: THEME.headFontFace, fontSize: 22, color: C.text1, margin: 0, isTextBox: true, objectName: "col_titulo" });
+    s.addText(h, { x, y: 5.55, w: 3.8, h: 0.45, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 22, color: C.text1, margin: 0, isTextBox: true, objectName: "col_titulo" });
     body(s, t, { x, y: 6.0, w: 3.75, h: 0.95 }, { size: 13, color: C.text2 });
   });
   s.addNotes("Tres verbos. Mide, compara, avisa. Lo que nos diferencia es el segundo: no comparamos contra la ficha técnica, comparamos contra lo que el panel debería dar hoy, con esta luz y esta temperatura.");
@@ -144,7 +144,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const items = [["1 Hz", "lecturas por segundo"], ["68 USD", "costo total del prototipo"], ["0", "servidores propios: corre en Cloudflare"]];
   items.forEach(([n, t], i) => {
     const x = M + i * 4.1;
-    s.addText(n, { x, y: 5.85, w: 3.8, h: 0.6, fontFace: THEME.headFontFace, fontSize: 30, color: C.accent1, margin: 0, isTextBox: true, objectName: "dato" });
+    s.addText(n, { x, y: 5.85, w: 3.8, h: 0.6, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 30, color: C.accent1, margin: 0, isTextBox: true, objectName: "dato" });
     body(s, t, { x, y: 6.45, w: 3.8, h: 0.4 }, { size: 13, color: C.text2 });
   });
   s.addNotes("La ESP32 manda cada lectura por HTTPS a una API en Cloudflare, se guarda en una base SQLite y el dashboard la muestra. La cámara sube su foto aparte. El modelo corre en la misma nube. Es lo que están viendo en el QR.");
@@ -159,7 +159,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const st = [["0,87", "R² en datos reales de campo"], ["8,3 %", "error medio con buena luz"], ["2 103", "minutos reales, 12 sesiones"]];
   st.forEach(([n, t], i) => {
     const y = 2.1 + i * 1.55;
-    s.addText(n, { x: 8.75, y, w: 4, h: 0.75, fontFace: THEME.headFontFace, fontSize: 40, color: C.text1, margin: 0, isTextBox: true, objectName: "dato" });
+    s.addText(n, { x: 8.75, y, w: 4, h: 0.75, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 40, color: C.text1, margin: 0, isTextBox: true, objectName: "dato" });
     body(s, t, { x: 8.75, y: y + 0.75, w: 4, h: 0.4 }, { size: 14, color: C.text2 });
   });
   s.addNotes("Probamos cinco modelos: fórmula física, regresión lineal, gradient boosting, red neuronal y un híbrido. Gradient boosting ganó: R² 0,87 y 8,3 % de error en datos reales que el modelo no vio al entrenar. La fórmula física sola se queda en 18,5 %.");
@@ -169,7 +169,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
 {
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "07", "El umbral de mantenimiento");
-  s.addText("85 %", { x: M, y: 1.0, w: 5.2, h: 2.0, fontFace: THEME.headFontFace, fontSize: 120, color: C.accent1, margin: 0, isTextBox: true, objectName: "umbral" });
+  s.addText("85 %", { x: M, y: 1.0, w: 5.2, h: 2.0, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 120, color: C.accent1, margin: 0, isTextBox: true, objectName: "umbral" });
   body(s, "Si el panel entrega menos del 85 % de lo que el modelo espera, durante 10 minutos seguidos y con sol directo, toca mantenimiento.",
     { x: M, y: 3.15, w: 5.4, h: 1.4 }, { size: 18 });
   s.addText("Rendimiento = potencia medida ÷ potencia esperada con el panel limpio", { x: M, y: 4.7, w: 5.4, h: 0.6, fontSize: 13, italic: true, color: C.text2, margin: 0, isTextBox: true });
@@ -189,6 +189,10 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   s.addTable(rows, { x: 6.55, y: 1.25, w: 6.18, colW: [2.3, 1.7, 2.18], fontSize: 12, color: "111111",
     border: { type: "solid", pt: 0.75, color: "D6D6D6" }, rowH: 0.62, valign: "middle", margin: 0.08, objectName: "tabla_decision" });
   cap(s, "La temperatura no cuenta como causa: el modelo ya la descuenta. Si el panel pasa de 45 °C se avisa como agravante.", { x: 6.55, y: 4.55, w: 6.18, h: 0.6 });
+  body(s, [
+    { text: "Por qué no contra la ficha técnica: ", options: { bold: true } },
+    { text: "con la carga fija de 30 Ω el panel nunca llega a su máxima potencia. Su eficiencia real ronda 1,7 % frente a 9,1 % de ficha, y sube con la luz. Contra la ficha siempre parecería sucio; contra el modelo, solo cuando de verdad pierde.", options: {} },
+  ], { x: 6.55, y: 5.3, w: 6.18, h: 1.5 }, { size: 13 });
   s.addNotes("Esta es la respuesta a la pregunta retadora. No usamos la eficiencia de ficha técnica, porque nuestro panel trabaja con una carga fija de 30 ohm y nunca llega a su punto de máxima potencia: contra la ficha siempre se vería 'malo'. Comparamos contra el modelo, que ya sabe cómo se comporta ESTE panel con ESTA carga. Si cae del 85 % de forma sostenida, toca mantenimiento, y la forma de la caída dice si es sombra o suciedad.");
 }
 
@@ -210,7 +214,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
 {
   const s = pres.addSlide({ masterName: "EDITORIAL" });
   kicker(s, "09", "De MVP a producto");
-  title(s, "Con mejores sensores y cómputo dedicado, el mismo método sirve a cualquier industria", { w: 11.8, h: 1.3, size: 32 });
+  title(s, "Con mejores sensores y cómputo dedicado, el mismo método sirve a cualquier industria", { w: 11.8, h: 1.3, size: 28 });
   const hdr = { bold: true, color: "111111", fontSize: 12, fill: { color: "F3F3F1" } };
   const rows = [
     [{ text: "", options: hdr }, { text: "Hoy (MVP, 68 USD)", options: hdr }, { text: "Con inversión", options: hdr }],
@@ -222,7 +226,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   ];
   s.addTable(rows, { x: M, y: 2.45, w: 7.4, colW: [1.5, 2.6, 3.3], fontSize: 12, color: "111111",
     border: { type: "solid", pt: 0.75, color: "D6D6D6" }, rowH: 0.62, valign: "middle", margin: 0.08, objectName: "tabla_escala" });
-  s.addText("Dónde se implementa", { x: 8.55, y: 2.45, w: 4.2, h: 0.45, fontFace: THEME.headFontFace, fontSize: 20, color: C.text1, margin: 0, isTextBox: true });
+  s.addText("Dónde se implementa", { x: 8.55, y: 2.45, w: 4.2, h: 0.45, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 20, color: C.text1, margin: 0, isTextBox: true });
   const ind = ["Granjas solares", "Techos comerciales e industriales", "Agroindustria y bombeo solar", "Torres de telecomunicaciones", "Hospitales y escuelas con respaldo solar"];
   body(s, ind.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < ind.length - 1, paraSpaceAfter: 8 } })), { x: 8.55, y: 3.05, w: 4.2, h: 2.6 }, { size: 15 });
   cap(s, "El método no cambia: medir, comparar contra lo esperado, avisar con causa. Cambia la calidad del dato.", { x: 8.55, y: 5.85, w: 4.2, h: 0.8 });
@@ -236,9 +240,9 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   title(s, "No solo dice cuánto produjiste. Dice qué hacer", { w: 11.8 });
   const Y = "Sí", N = "No", P = "Parcial";
   const hdr = { bold: true, color: "111111", fontSize: 13, fill: { color: "F3F3F1" } };
-  const hl = t => ({ text: t, options: { bold: true, color: "C2410C" } });
+  const hl = t => ({ text: t, options: { bold: true, color: "1F4FBF" } });
   const rows = [
-    [{ text: "", options: hdr }, { text: "Limpieza por calendario", options: hdr }, { text: "Monitoreo del inversor", options: hdr }, { text: "Inspección manual", options: hdr }, { text: "SIMON", options: { ...hdr, color: "C2410C" } }],
+    [{ text: "", options: hdr }, { text: "Limpieza por calendario", options: hdr }, { text: "Monitoreo del inversor", options: hdr }, { text: "Inspección manual", options: hdr }, { text: "SIMON", options: { ...hdr, color: "1F4FBF" } }],
     ["Detecta la pérdida en tiempo real", N, Y, N, hl(Y)],
     ["Compara contra lo que debería producir hoy", N, N, N, hl(Y)],
     ["Explica la causa: sombra o suciedad", N, N, P, hl(Y)],
@@ -266,7 +270,7 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
     const x = M + i * 3.07;
     s.addText(k.toUpperCase(), { x, y: 2.35, w: 2.8, h: 0.3, fontSize: 11, bold: true, color: i === 0 ? C.accent1 : C.text2, charSpacing: 2, margin: 0, isTextBox: true });
     rule(s, x, 2.8, 2.75);
-    s.addText(h, { x, y: 3.0, w: 2.75, h: 0.9, fontFace: THEME.headFontFace, fontSize: 21, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+    s.addText(h, { x, y: 3.0, w: 2.75, h: 0.9, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 21, color: C.text1, margin: 0, valign: "top", isTextBox: true });
     body(s, t, { x, y: 3.95, w: 2.75, h: 2.3 }, { size: 13, color: C.text2 });
   });
   s.addNotes("Cerrar con dirección. No es un proyecto que termina hoy: el siguiente paso concreto es el sensor de luz y una semana de datos sin limpiar. Con eso se puede proyectar la fecha de limpieza, que era la pregunta original.");
@@ -277,8 +281,8 @@ const rule = (s, x, y, w) => s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line:
   const s = pres.addSlide({ masterName: "LIMPIA" });
   s.addText([
     { text: "Que el panel avise", options: { breakLine: true, fontFace: THEME.headFontFace } },
-    { text: "antes de que deje de pagar.", options: { italic: true, color: C.accent1, fontFace: THEME.headFontFace } },
-  ], { x: M, y: 1.9, w: 8.0, h: 2.4, fontFace: THEME.headFontFace, fontSize: 46, color: C.text1, margin: 0, valign: "top", lineSpacingMultiple: 1.05, isTextBox: true, objectName: "frase_cierre" });
+    { text: "antes de que deje de pagar.", options: { color: C.accent1, fontFace: THEME.headFontFace } },
+  ], { x: M, y: 1.9, w: 8.0, h: 2.4, fontFace: THEME.headFontFace, charSpacing: -1, fontSize: 42, color: C.text1, margin: 0, valign: "top", lineSpacingMultiple: 1.05, isTextBox: true, objectName: "frase_cierre" });
   body(s, "Gracias. Preguntas.", { x: M, y: 4.55, w: 6, h: 0.5 }, { size: 20 });
   s.addText("Luis Germán Dueñas Bernal  ·  Eduardo Noé Figueroa Rodríguez  ·  Dennis Alejandro Palacios López", { x: M, y: 6.6, w: 9, h: 0.35, fontSize: 10, color: C.text2, margin: 0, isTextBox: true });
   s.addImage({ path: F("docs/qr-dashboard-simon.png"), x: 9.55, y: 2.0, w: 3.2, h: 3.2, objectName: "qr_dashboard", altText: "QR a dueber.dev/simon" });
