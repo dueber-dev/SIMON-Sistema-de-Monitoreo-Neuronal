@@ -5,7 +5,7 @@ import { maintenance } from '../physics.js';
 import { $, $$, ic, viewHeader, download, toast, relDay, durFmt, timeFmt, dayKey, dateFmt } from '../ui.js';
 import { NUBE, nube, programarSesion, cancelarSesion } from '../nube.js';
 
-let root, query = '', selDay = null, cmpA = 'v6', cmpB = 'v5', ticks = 0;
+let root, query = '', selDay = null, cmpA = null, cmpB = null, cmpElegida = false, ticks = 0;
 const now = new Date();
 let calY = now.getFullYear(), calM = now.getMonth();
 
@@ -80,8 +80,8 @@ function mount(el) {
   }
   $('#se-q', el).addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); filter(); });
   $('#se-clear', el).addEventListener('click', () => { query = ''; selDay = null; $('#se-q', el).value = ''; renderCal(); filter(); });
-  $('#se-a', el).addEventListener('change', e => { cmpA = e.target.value; renderCompare(); });
-  $('#se-b', el).addEventListener('change', e => { cmpB = e.target.value; renderCompare(); });
+  $('#se-a', el).addEventListener('change', e => { cmpA = e.target.value; cmpElegida = true; renderCompare(); });
+  $('#se-b', el).addEventListener('change', e => { cmpB = e.target.value; cmpElegida = true; renderCompare(); });
   el.addEventListener('click', e => {
     const dl = e.target.closest('[data-dl]');
     if (dl) { const s = getSession(dl.dataset.dl); download(s.file, toCSV(sessionData(s), config.datos.timestamp)); toast(`Descargando ${s.file}`); }
@@ -126,6 +126,13 @@ function renderCal() {
 }
 
 function renderCompare() {
+  // Por defecto compara las dos sesiones más recientes (hasta que el usuario elija otras)
+  if (!cmpElegida || !SESSIONS.some(s => s.id === cmpA) || !SESSIONS.some(s => s.id === cmpB)) {
+    const rec = [...SESSIONS].sort((a, b) => (b.live ? Infinity : b.start || 0) - (a.live ? Infinity : a.start || 0));
+    cmpA = rec[0]?.id; cmpB = (rec[1] || rec[0])?.id;
+    const a = $('#se-a', root), b = $('#se-b', root);
+    if (a) a.value = cmpA; if (b) b.value = cmpB;
+  }
   const prep = id => { const s = getSession(id), d = sessionData(s), t0 = d[0]?.ts ?? 0; return { s, d, pts: d.map(x => ({ e: (x.ts - t0) / 1000, p: x.p })), sm: summarize(d), mt: maintenance(d, config, Infinity) }; };
   const A = prep(cmpA), B = prep(cmpB);
   lineChart($('#se-cmp', root), {

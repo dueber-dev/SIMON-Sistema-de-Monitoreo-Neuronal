@@ -147,15 +147,14 @@ function render() {
   const recent = data.slice(-60), sumP = recent.reduce((a, d) => a + d.p, 0), sumT = recent.reduce((a, d) => a + pTheory(gPanel(d), d.t), 0);
   $('#ratio-th', root).textContent = sumT > 0 ? fmt(sumP / sumT * 100, 0) + ' %' : '—';
 
-  // Eficiencia real vs nominal, con el umbral de mantenimiento
+  // Eficiencia real vs nominal (informativa). El mantenimiento NO se decide aquí:
+  // la nominal sale de la ficha y el panel trabaja con carga fija de 30 Ω (lejos del MPP),
+  // así que la real siempre queda por debajo. La alerta usa el rendimiento vs modelo (umbral 85 %).
   const lit = pts.filter(d => irradiance(d.g) >= 50);
   lineChart($('#ch-e', root), {
     series: [{ data: lit, y: d => efficiency(d.p, d.g), color: '--c-e' }], unit: '%', dec: 2, area: false,
-    ref: [
-      { y: etaN, label: `nominal ${fmt(etaN, 1)} %`, align: 'right' },
-      { y: thr, label: `${fmt(A.mant, 0)} % de la nominal`, color: '--warning' },
-    ],
-    bands: [{ to: thr, color: '--warning' }], aria: 'Eficiencia real frente a la nominal y al umbral de mantenimiento',
+    ref: [{ y: etaN, label: `nominal ${fmt(etaN, 1)} % (ficha, en MPP)`, align: 'right' }],
+    aria: 'Eficiencia real frente a la nominal de ficha',
   });
   $('#eta-now', root).textContent = fmt(efficiency(last.p, last.g), 2);
 

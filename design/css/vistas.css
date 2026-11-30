@@ -42,7 +42,10 @@
 .select { padding-right: 32px; appearance: none; -webkit-appearance: none; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7a84' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center; }
-.select option { color: #111; }
+.select { -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+/* La lista nativa no hereda el vidrio: se le da fondo sólido del tema para que el texto siempre se lea */
+.select option, .select optgroup { background-color: var(--menu-bg, #fff); color: var(--ink); }
+.select option:checked { background-color: var(--menu-sel, #e9e9ef); }
 .select:focus-visible, .input:focus-visible, .btn:focus-visible, .switch input:focus-visible + span, .cal__day:focus-visible { outline: 2px solid var(--c-v); outline-offset: 2px; }
 .btn {
   height: 36px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--glass-border); cursor: pointer;

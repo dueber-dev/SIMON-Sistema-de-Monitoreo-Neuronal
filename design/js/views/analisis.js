@@ -5,7 +5,7 @@ import { polyfit, lstsq, rendimientoModelo, causaProbable, pedirPredicciones, fa
 import { irradiance, gPanel, efficiency, etaNominal, etaThreshold, pTheory, maintenance } from '../physics.js';
 import { $, $$, ic, viewHeader, download, relDay, durFmt, timeFmt, toast, infoBtn } from '../ui.js';
 
-let root, sid = 'v7', metric = 'p', page = 0, ticks = 0;
+let root, sid = null, metric = 'p', page = 0, ticks = 0;
 const PAGE = 12;
 const COLS = [['v', 'Voltaje (V)', 3], ['i', 'Corriente (mA)', 2], ['t', 'Temperatura (°C)', 1], ['ldr', 'Luz LDR (%)', 1], ['g', 'Irradiancia (W/m²)', 0], ['e', 'Eficiencia (%)', 2], ['p', 'Potencia (mW)', 1]];
 
@@ -81,7 +81,8 @@ const data = () => sessionData(getSession(sid));
 
 function show(param) {
   if (param && SESSIONS.some(s => s.id === param)) { if (param !== sid) page = 0; sid = param; }
-  if (!SESSIONS.some(s => s.id === sid)) sid = SESSIONS[0]?.id;
+  // Por defecto abre la sesión más reciente (la última que empezó), no la primera de la lista
+  if (!SESSIONS.some(s => s.id === sid)) sid = [...SESSIONS].sort((a, b) => (b.live ? Infinity : b.start || 0) - (a.live ? Infinity : a.start || 0))[0]?.id;
   $('#an-sel', root).innerHTML = sessionOpts();
   $('#an-sel', root).value = sid;
   render();
@@ -113,10 +114,8 @@ function renderSeries() {
     legend = `<span><i style="--mc:var(--warning)"></i>Umbral de alerta</span>`;
   }
   if (metric === 'e') {
-    const thr = etaThreshold();
-    o.ref = [{ y: etaNominal(), label: `nominal ${fmt(etaNominal(), 1)} %`, align: 'right' }, { y: thr, label: `mantenimiento ${fmt(thr, 1)} %`, color: '--warning' }];
-    o.bands = [{ to: thr, color: '--warning' }];
-    legend = `<span><i style="--mc:var(--ink-3)"></i>Nominal</span><span><i style="--mc:var(--warning)"></i>Umbral de mantenimiento</span>`;
+    o.ref = [{ y: etaNominal(), label: `nominal ${fmt(etaNominal(), 1)} % (ficha)`, align: 'right' }];
+    legend = `<span><i style="--mc:var(--ink-3)"></i>Nominal (ficha, informativa)</span>`;
   }
   $('#an-ts-info', root).innerHTML = infoBtn(metric === 'p' ? 'teorica' : metric, m.label.toLowerCase());
   $('#an-ts-sub', root).innerHTML = `<div class="legend">${legend}<span style="color:var(--ink-3)">${m.label} (${m.unit}) · ${pts.length.toLocaleString('es')} muestras</span></div>`;

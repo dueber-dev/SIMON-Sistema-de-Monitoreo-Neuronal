@@ -47,7 +47,7 @@ export const INFO = {
     que: 'Qué fracción de la energía solar que llega al panel se convierte en electricidad.',
     porque: 'Es el indicador que el modelo de ML va a predecir y el que revela suciedad o degradación, porque no depende de cuánta luz haya.',
     como: `η = P / (G · A), con A = ${n(config.panel.area, 0)} cm². Se compara con la nominal: ${n(etaNominal())} % = P_nom / (1000 W/m² · A).`,
-    umbral: `Umbral de mantenimiento: ${n(config.alertas.mant, 0)} % de la nominal = ${n(etaThreshold(), 2)} %.`,
+    umbral: 'Informativa: no dispara mantenimiento. La nominal supone el punto de máxima potencia; con la carga fija de 30 Ω el panel entrega ~45 % de eso, así que la real siempre queda debajo. El mantenimiento se decide con el rendimiento vs modelo (umbral 85 %).',
   }),
   pr: () => ({
     title: 'Rendimiento vs modelo',
